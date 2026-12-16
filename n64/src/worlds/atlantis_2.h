@@ -27,12 +27,12 @@
     //Switch
     void SwitchInitAtlantis2();
     void SwitchAtlantis2(u32 ptr, u16 obj_type, u16 item_id);
-    void PuzzleEventsAtlantis2(u32 ptr);
-    bool PuzzleConditionsAtlantis2(u32 ptr);
+    void PuzzleEventsAtlantis2(u32 ptr, u16 puzzle_id);
+    bool PuzzleConditionsAtlantis2(u32 ptr, u16 puzzle_id);
     void SwitchBlockAtlantis2(u32 ptr, u16 obj_type, u16 item_id);
 
     void MonitorEventsAtlantis2();
-    void HitSwitchAtlantis2();
+    void HitSwitchAtlantis2(u32 ptr);
     void HitBallSwitchAtlantis2(u32 ptr);
     void MonitorBrokenBlock();
     //Enemies

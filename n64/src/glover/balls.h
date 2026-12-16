@@ -27,15 +27,15 @@
         CURRENT_CRYSTAL_BALL = 0x06
     } CURRENT_BALLS;
 
-    #define gvr_current_ball (*(u8*) 0x8029F487)
+    #define gvr_current_ball (*(u8*) 0x8029FE97) //FIXED
 
     typedef void (*gvr_fnt_change_ball)(u32 ball_type, u32 power_uptimer, u8 a1, u8 a18);
-    #define gvr_fn_change_ball ((gvr_fnt_change_ball)0x8018C700)
+    #define gvr_fn_change_ball ((gvr_fnt_change_ball)0x8018CF60) //FIXED
 
     typedef void (*gvr_fnt_change_balltype)(u32 ball_type);
-    #define gvr_fn_change_balltype ((gvr_fnt_change_balltype)0x801B3BB8)
+    #define gvr_fn_change_balltype ((gvr_fnt_change_balltype)0x801B449C) //FIXED
 
     typedef void (*gvr_fnt_curse_ball)(u32 ball_type, u16 power_uptimer, u8 a1, u8 a18);
-    #define gvr_fn_curse_ball ((gvr_fnt_curse_ball)0x801AEB0C)
+    #define gvr_fn_curse_ball ((gvr_fnt_curse_ball)0x801AF3DC) //FIXED
 
 #endif

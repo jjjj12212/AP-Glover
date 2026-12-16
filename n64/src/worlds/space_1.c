@@ -433,7 +433,7 @@ void CheckpointSpace1(u32 ptr, u16 item_id)
             //Checkpoint 2
             case 0x69:
                 ap_memory.pc.worlds[AP_SPACE_L1].checkpoint_checks[1].ptr = ptr;
-                ap_memory.pc.worlds[AP_SPACE_L1].checkpoint_checks[1].warp_ptr = 0x8030A180;
+                ap_memory.pc.worlds[AP_SPACE_L1].checkpoint_checks[1].warp_ptr = 0x8030A030;
                 return;
             default:
                 return;
@@ -699,37 +699,36 @@ void MonitorEventsSpace1()
     }
 }
 
-void HitSwitchSpace1()
+void HitSwitchSpace1(u32 ptr)
 {
     if(gvr_current_map == MAP_SPACE_1)
     {
-        u32 on_switch = (*(u32*)0x803135B8);
-        if(on_switch != 0)
+        if(ptr != 0)
         {
             for(int i=0; i < 6; i++)
             {
-                if(ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr == ptr 
                     && i == 3) // sign switch
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr + 0x00B8;
                     (*(u32*)position_addr) = 0xC35957AB;
                     ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].collected = 1;
                 }
-                if(ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr == ptr 
                     && i == 1) // cliff switch
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr + 0x00B8;
                     (*(u32*)position_addr) = 0x441EF29C;
                     ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].collected = 1;
                 }
-                if(ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr == ptr 
                     && i == 5) // ufo switch
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr + 0x00B8;
                     (*(u32*)position_addr) = 0x42040000;
                     ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].collected = 1;
                 }
-                if(ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr == ptr 
                     && i == 0) // alien switch
                 {
                     // u32 position_addr = ap_memory.pc.worlds[AP_SPACE_L1].switch_checks[i].ptr + 0x00B8;

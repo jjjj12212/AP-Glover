@@ -740,7 +740,7 @@ void CheckpointInitPirates1()
     }
 }
 
-void CheckpointPirates1(u32 ptr, u16 item_id)
+void CheckpointPirates1(u32 ptr, u16 item_id) //DONE
 {
     if(gvr_current_map == MAP_PIRATES_1)
     {
@@ -754,12 +754,12 @@ void CheckpointPirates1(u32 ptr, u16 item_id)
             //Checkpoint 2
             case 0x5C:
                 ap_memory.pc.worlds[AP_PIRATES_L1].checkpoint_checks[1].ptr = ptr;
-                ap_memory.pc.worlds[AP_PIRATES_L1].checkpoint_checks[1].warp_ptr = 0x8031CBC0;
+                ap_memory.pc.worlds[AP_PIRATES_L1].checkpoint_checks[1].warp_ptr = 0x8031CCC0;
                 return;
             //Checkpoint 3
             case 0x5F:
                 ap_memory.pc.worlds[AP_PIRATES_L1].checkpoint_checks[2].ptr = ptr;
-                ap_memory.pc.worlds[AP_PIRATES_L1].checkpoint_checks[2].warp_ptr = 0x8031C980;
+                ap_memory.pc.worlds[AP_PIRATES_L1].checkpoint_checks[2].warp_ptr = 0x8031CA80;
                 return;
             default:
                 return;
@@ -850,34 +850,34 @@ void SwitchPirates1(u32 ptr, u16 obj_type, u16 item_id)
         switch (item_id)
         {
             //Coast Target
-            case 0x1EA:
+            case 0x1E0: //FIX
                 ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[0].ptr = ptr;
                 // pir1_treasure = false;
                 // treasure_timer = 0x01FF;
                 return;
             //Crate Ball Switch
-            case 0x20C:
+            case 0x1FC: //FIX
                 ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[1].ptr = ptr;
                 pir1_bridge = false;
                 return;
             //Fan Ball Switch
-            case 0x211:
+            case 0x201: //FIX
                 ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[2].ptr = ptr;
                 pir1_sandpile = false;
                 return;
             //Lighthouse Glover Switch
-            case 0x1E2:
+            case 0x1D8: //FIX
                 ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[3].ptr = ptr;
                 pir1_ship = false;
                 return;
             //Lighthouse Target
-            case 0x1F0:
+            case 0x1E6: //FIX
                 ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[4].ptr = ptr;
                 // lighthouse_timer = 0xFF;
                 // pir1_lighthouse = 0;
                 return;
             //Sand Ball Switch
-            case 0x216:
+            case 0x206: //FIX
                 ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[5].ptr = ptr;
                 pir1_waterspout = false;
                 return;
@@ -887,7 +887,7 @@ void SwitchPirates1(u32 ptr, u16 obj_type, u16 item_id)
                 pir1_elevator = false;
                 return;
             //Tower Glover Switch
-            case 0x1DD:
+            case 0x1D3: //FIX
                 ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[7].ptr = ptr;
                 pir1_beach = false;
                 return;
@@ -1011,49 +1011,6 @@ void MonitorEventsPirates1()
                     (*(u32*)position_addr) = 0xC3F58000;
                 }
             }
-            
-            // if(ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[0].ptr != 0) // chest
-            // {
-            //     u32 position_addr = ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[0].ptr + 0x00B4; // Z axis
-            //     u32 gate_ptr_offset = ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[0].ptr + 0x038;
-            //     u32 gate_ptr = (*(u32*)gate_ptr_offset);
-            //     u32 door_open_offset = gate_ptr + 0x0050;
-            //     if(!pir1_treasure && ap_memory.pc.items[AP_PIRATES_L1_CHEST] && treasure_timer == 0)
-            //     {
-            //         (*(u32*)0x803237E0) = 0x802FC850;
-            //         pir1_treasure = true;
-            //     }
-            //     if(!ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[0].collected 
-            //         && (*(u16*)door_open_offset) == 0xFFFD) // Switch not yet collected
-            //     {
-            //         (*(u32*)position_addr) = 0x455C2000;
-            //     }
-            // }
-            // if(ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[4].ptr != 0) // lighthouse
-            // {
-            //     u32 position_addr = ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[4].ptr + 0x00BC; // X axis
-            //     u32 gate_ptr_offset = ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[4].ptr + 0x038;
-            //     u32 gate_ptr = (*(u32*)gate_ptr_offset);
-            //     u32 door_open_offset = gate_ptr + 0x0050;
-            //     if(!pir1_lighthouse && ap_memory.pc.items[AP_PIRATES_L1_LIGHTHOUSE] && (*(u16*)door_open_offset) == 0xFFFD && lighthouse_timer == 0)
-            //     {
-            //         (*(u32*)0x803237E0) = 0x802FBB40; //Puzzle Ptr to activate
-            //         pir1_lighthouse = true;
-            //     }
-            //     if(!ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[4].collected 
-            //         && (*(u16*)door_open_offset) == 0xFFFD) // Switch not yet collected
-            //     {
-            //         (*(u32*)position_addr) = 0xC4FAC000;
-            //     }
-            // }
-            // if(lighthouse_timer != 0x0)
-            // {
-            //     lighthouse_timer--;
-            // } 
-            // if(treasure_timer != 0x0)
-            // {
-            //     treasure_timer--;
-            // }     
         }
     } 
     else
@@ -1065,23 +1022,22 @@ void MonitorEventsPirates1()
     }
 }
 
-void HitSwitchPirates1()
+void HitSwitchPirates1(u32 ptr)
 {
     if(gvr_current_map == MAP_PIRATES_1)
     {
-        u32 on_switch = (*(u32*)0x80323A58);
-        if(on_switch != 0)
+        if(ptr != 0)
         {
             for(int i=0; i < 8; i++)
             {
-                if(ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[i].ptr == ptr 
                     && i == 7) // Tower
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[i].ptr + 0x00B8;
                     (*(u32*)position_addr) = 0xC3F78000;
                     ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[i].collected = 1;
                 }
-                if(ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[i].ptr == ptr 
                     && i == 3) // Tower
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_PIRATES_L1].switch_checks[i].ptr + 0x00B8;

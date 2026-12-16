@@ -6,7 +6,7 @@ ROMDIR:= rom
 ASSETS:= assets
 SHARED:= ../shared
 
-OGROM:="$(ROMDIR)/Glover.z64"
+OGROM:="$(ROMDIR)/Piko 25-09-1998 (actually NTSC).z64"
 PATCHEDROM:=$(ROMDIR)/GloverPatch.n64
 PATCHFILE:=$(ROMDIR)/GloverPatch.patch
 

@@ -451,7 +451,7 @@ void CheckpointInitAtlantis3()
     }
 }
 
-void CheckpointAtlantis3(u32 ptr, u16 item_id)
+void CheckpointAtlantis3(u32 ptr, u16 item_id) //FIXED
 {
     if(gvr_current_map == MAP_ATLANTIS_3)
     {
@@ -463,11 +463,11 @@ void CheckpointAtlantis3(u32 ptr, u16 item_id)
                 return;
             case 0x41:
                 ap_memory.pc.worlds[AP_ATLANTIS_L3].checkpoint_checks[1].ptr = ptr;
-                ap_memory.pc.worlds[AP_ATLANTIS_L3].checkpoint_checks[1].warp_ptr = 0x80321FB0;
+                ap_memory.pc.worlds[AP_ATLANTIS_L3].checkpoint_checks[1].warp_ptr = 0x80321F40;
                 return;
             case 0x48:
                 ap_memory.pc.worlds[AP_ATLANTIS_L3].checkpoint_checks[2].ptr = ptr;
-                ap_memory.pc.worlds[AP_ATLANTIS_L3].checkpoint_checks[2].warp_ptr = 0x803210B0;
+                ap_memory.pc.worlds[AP_ATLANTIS_L3].checkpoint_checks[2].warp_ptr = 0x80321040;
                 return;
             default:
                 return;
@@ -652,16 +652,15 @@ void MonitorEventsAtlantis3()
     }
 }
 
-void HitSwitchAtlantis3()
+void HitSwitchAtlantis3(u32 ptr)
 {
     if(gvr_current_map == MAP_ATLANTIS_3)
     {
-        u32 on_switch = (*(u32*)0x803263C8);
-        if(on_switch != 0)
+        if(ptr != 0)
         {
             for(int i=0; i < 3; i++)
             {
-                if(ap_memory.pc.worlds[AP_ATLANTIS_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_ATLANTIS_L3].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_ATLANTIS_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_ATLANTIS_L3].switch_checks[i].ptr == ptr 
                     && ap_memory.pc.worlds[AP_ATLANTIS_L3].switch_checks[i].object_type == 0x180)
                 {
                     if(ap_memory.pc.settings.randomize_switches) //Life Pit

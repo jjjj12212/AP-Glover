@@ -713,7 +713,7 @@ void CheckpointInitCarnival3()
     }
 }
 
-void CheckpointCarnival3(u32 ptr, u16 item_id)
+void CheckpointCarnival3(u32 ptr, u16 item_id) //FIXED
 {
     if(gvr_current_map == MAP_CARNIVAL_3)
     {
@@ -905,16 +905,15 @@ void MonitorEventsCarnival3()
     }
 }
 
-void HitSwitchCarnival3()
+void HitSwitchCarnival3(u32 ptr)
 {
     if(gvr_current_map == MAP_CARNIVAL_3)
     {
-        u32 on_switch = (*(u32*)0x80321E38);
-        if(on_switch != 0)
+        if(ptr != 0)
         {
             for(int i=0; i < 2; i++)
             {
-                if(ap_memory.pc.worlds[AP_CARNIVAL_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_CARNIVAL_L3].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_CARNIVAL_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_CARNIVAL_L3].switch_checks[i].ptr == ptr 
                     && i == 1) // gate
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_CARNIVAL_L3].switch_checks[i].ptr + 0x00B8;

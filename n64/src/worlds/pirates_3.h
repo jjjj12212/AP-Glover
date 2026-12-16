@@ -28,7 +28,7 @@
     void SwitchInitPirates3();
     void SwitchPirates3(u32 ptr, u16 obj_type, u16 item_id);
     void MonitorEventsPirates3();
-    void HitSwitchPirates3();
+    void HitSwitchPirates3(u32 ptr);
     void HitBallSwitchPirates3(u32 ptr);
     //Enemies
     void EnemyInitPirates3();

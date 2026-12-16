@@ -11,6 +11,6 @@
     void SwitchInitTraining();
     void SwitchTraining(u32 ptr, u16 obj_type, u16 item_id);
     void MonitorEventsTraining();
-    void HitSwitchTraining();
+    void HitSwitchTraining(u32 ptr);
     void HitBallSwitchTraining(u32 ptr);
 #endif

@@ -22,7 +22,7 @@
     void SwitchInitPirates2();
     void SwitchPirates2(u32 ptr, u16 obj_type, u16 item_id);
     void MonitorEventsPirates2();
-    void HitSwitchPirates2();
+    void HitSwitchPirates2(u32 ptr);
     void HitBallSwitchPirates2(u32 ptr);
     //Enemies
     void EnemyInitPirates2();

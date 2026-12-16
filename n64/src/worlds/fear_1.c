@@ -525,7 +525,7 @@ void CheckpointInitFear1()
     }
 }
 
-void CheckpointFear1(u32 ptr, u16 item_id)
+void CheckpointFear1(u32 ptr, u16 item_id) //FIXED
 {
     if(gvr_current_map == MAP_FORTRESS_1)
     {
@@ -811,34 +811,33 @@ void MonitorEventsFear1()
     }
 }
 
-void PuzzleEventsFear1(u32 ptr)
+void PuzzleEventsFear1(u32 ptr)// FIXED
 {
     if(!fear1_dedend && ap_memory.pc.items[AP_FORTRESS_L1_COFFIN_LIGHTNING])
     {
         fear1_dedend = true;
-        return gvr_fn_activate_puzzle(0x8030E620);
+        return gvr_fn_activate_puzzle(0x8030E620); //BA
     }
     return gvr_fn_activate_puzzle(ptr);
 }
 
 
-void HitSwitchFear1()
+void HitSwitchFear1(u32 ptr)
 {
     if(gvr_current_map == MAP_FORTRESS_1)
     {
-        u32 on_switch = (*(u32*)0x80314258);
-        if(on_switch != 0)
+        if(ptr != 0)
         {
             for(int i=0; i < 5; i++)
             {
-                if(ap_memory.pc.worlds[AP_FORTRESS_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_FORTRESS_L1].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_FORTRESS_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_FORTRESS_L1].switch_checks[i].ptr == ptr 
                     && i == 1)
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_FORTRESS_L1].switch_checks[i].ptr + 0x00B8;
                     (*(u32*)position_addr) = 0xC2A8332F;
                     ap_memory.pc.worlds[AP_FORTRESS_L1].switch_checks[i].collected = 1;
                 }
-                if(ap_memory.pc.worlds[AP_FORTRESS_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_FORTRESS_L1].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_FORTRESS_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_FORTRESS_L1].switch_checks[i].ptr == ptr 
                     && i == 0)
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_FORTRESS_L1].switch_checks[i].ptr + 0x00B8;

@@ -22,7 +22,7 @@
     void SwitchInitSpace1();
     void SwitchSpace1(u32 ptr, u16 obj_type, u16 item_id);
     void MonitorEventsSpace1();
-    void HitSwitchSpace1();
+    void HitSwitchSpace1(u32 ptr);
     void HitBallSwitchSpace1(u32 ptr);
     // //Enemies
     void EnemyInitSpace1();

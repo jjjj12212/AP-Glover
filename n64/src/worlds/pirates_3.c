@@ -732,7 +732,7 @@ void CheckpointInitPirates3()
     }
 }
 
-void CheckpointPirates3(u32 ptr, u16 item_id)
+void CheckpointPirates3(u32 ptr, u16 item_id) //FIXED
 {
     if(gvr_current_map == MAP_PIRATES_3)
     {
@@ -980,16 +980,15 @@ void MonitorEventsPirates3()
     }
 }
 
-void HitSwitchPirates3()
+void HitSwitchPirates3(u32 ptr)
 {
     if(gvr_current_map == MAP_PIRATES_3)
     {
-        u32 on_switch = (*(u32*)0x803219B8);
-        if(on_switch != 0)
+        if(ptr != 0)
         {
             for(int i=0; i < 4; i++)
             {
-                if(ap_memory.pc.worlds[AP_PIRATES_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_PIRATES_L3].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_PIRATES_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_PIRATES_L3].switch_checks[i].ptr == ptr 
                     && i == 1)
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_PIRATES_L3].switch_checks[i].ptr + 0x00B8;
@@ -999,7 +998,7 @@ void HitSwitchPirates3()
                     ap_memory.pc.worlds[AP_PIRATES_L3].switch_checks[i].collected = 1;
                 }
 
-                if(ap_memory.pc.worlds[AP_PIRATES_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_PIRATES_L3].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_PIRATES_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_PIRATES_L3].switch_checks[i].ptr == ptr 
                     && i == 2) // trampoline
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_PIRATES_L3].switch_checks[i].ptr + 0x00B8;

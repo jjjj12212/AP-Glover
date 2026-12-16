@@ -557,7 +557,7 @@ void CheckpointInitPrehistoric3()
     }
 }
 
-void CheckpointPrehistoric3(u32 ptr, u16 item_id)
+void CheckpointPrehistoric3(u32 ptr, u16 item_id) //FIXED
 {
     if(gvr_current_map == MAP_PREHISTORIC_3)
     {
@@ -917,7 +917,7 @@ void PuzzleEventsPrehistoric3(u32 ptr)
     {
         pre3_float_platforms = true;
         pre3_event_timer = 0xC1;
-        return gvr_fn_activate_puzzle(0x8031E430);
+        return gvr_fn_activate_puzzle(0x8031E430); //FIXED 93
     }
     return gvr_fn_activate_puzzle(ptr);
 }
@@ -933,7 +933,7 @@ u32 MonolithsPrehistoric3(u32 ptr)
                 u32 trigger_flag = ap_memory.pc.worlds[AP_PREHISTORIC_L3].switch_checks[i].ptr + 0x14;
                 u32 alpha_flag = ap_memory.pc.worlds[AP_PREHISTORIC_L3].switch_checks[i].ptr + 0xA6;
 
-                if(!ap_memory.pc.worlds[AP_PREHISTORIC_L3].switch_checks[i].collected && (*(u32*)0x803249E0) == ptr)
+                if(!ap_memory.pc.worlds[AP_PREHISTORIC_L3].switch_checks[i].collected && (*(u32*)0x803249E0) == ptr) //FIXED?
                 {
                     ap_memory.pc.worlds[AP_PREHISTORIC_L3].switch_checks[i].collected = 1;
                     (*(u16*)alpha_flag) = 0;
@@ -1024,23 +1024,22 @@ void SwitchTreePrehistoric3()
     return;
 }
 
-void HitSwitchPrehistoric3()
+void HitSwitchPrehistoric3(u32 ptr)
 {
     if(gvr_current_map == MAP_PREHISTORIC_3)
     {
-        u32 on_switch = (*(u32*)0x80324C58);
-        if(on_switch != 0)
+        if(ptr != 0)
         {
             for(int i=0; i < 10; i++)
             {
-                if(ap_memory.pc.worlds[AP_PREHISTORIC_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_PREHISTORIC_L3].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_PREHISTORIC_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_PREHISTORIC_L3].switch_checks[i].ptr == ptr 
                     && i == 9)
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_PREHISTORIC_L3].switch_checks[i].ptr + 0x00B8;
                     (*(u32*)position_addr) = 0xC2BE0000;
                     ap_memory.pc.worlds[AP_PREHISTORIC_L3].switch_checks[i].collected = 1;
                 }
-                if(ap_memory.pc.worlds[AP_PREHISTORIC_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_PREHISTORIC_L3].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_PREHISTORIC_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_PREHISTORIC_L3].switch_checks[i].ptr == ptr 
                     && i == 7)
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_PREHISTORIC_L3].switch_checks[i].ptr + 0x00B8;

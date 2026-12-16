@@ -808,16 +808,15 @@ void MonitorEventsPrehistoric2()
     }
 }
 
-void HitSwitchPrehistoric2()
+void HitSwitchPrehistoric2(u32 ptr)
 {
     if(gvr_current_map == MAP_PREHISTORIC_2)
     {
-        u32 on_switch = (*(u32*)0x80321DC8);
-        if(on_switch != 0)
+        if(ptr != 0)
         {
             for(int i=0; i < 1; i++)
             {
-                if(ap_memory.pc.worlds[AP_PREHISTORIC_L2].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_PREHISTORIC_L2].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_PREHISTORIC_L2].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_PREHISTORIC_L2].switch_checks[i].ptr == ptr 
                     && i == 0)
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_PREHISTORIC_L2].switch_checks[i].ptr + 0x00B8;

@@ -28,7 +28,7 @@
     void SwitchInitAtlantis1();
     void SwitchAtlantis1(u32 ptr, u16 obj_type, u16 item_id);
     void MonitorEventsAtlantis1();
-    void HitSwitchAtlantis1();
+    void HitSwitchAtlantis1(u32 ptr);
     //Enemies
     void EnemyInitAtlantis1();
     void EnemyAtlantis1(u32 ptr, u16 obj_type, u16 item_id);

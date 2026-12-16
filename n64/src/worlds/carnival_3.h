@@ -22,7 +22,7 @@
     void SwitchInitCarnival3();
     void SwitchCarnival3(u32 ptr, u16 obj_type, u16 item_id);
     void MonitorEventsCarnival3();
-    void HitSwitchCarnival3();
+    void HitSwitchCarnival3(u32 ptr);
     void HitBallSwitchCarnival3(u32 ptr);
     //Enemies
     void EnemyInitCarnival3();

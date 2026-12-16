@@ -184,9 +184,9 @@
         u16 current_savefile;
     } savefile_t;
 
-    #define gvr_save (*(savefile_t*)0x801EAA44)
+    #define gvr_save (*(savefile_t*)0x801EB404) //FIXED
 
     typedef void (*gvr_fnt_new_save)(u32 save, u32 size);
-    #define gvr_fn_new_save ((gvr_fnt_new_save)0x8013FBC0)
+    #define gvr_fn_new_save ((gvr_fnt_new_save)0x801400B0) //FIXED
 
 #endif

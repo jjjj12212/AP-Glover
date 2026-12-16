@@ -668,7 +668,7 @@ void CheckpointInitCarnival1()
     }
 }
 
-void CheckpointCarnival1(u32 ptr, u16 item_id)
+void CheckpointCarnival1(u32 ptr, u16 item_id) //FIXED
 {
     if(gvr_current_map == MAP_CARNIVAL_1)
     {
@@ -677,22 +677,22 @@ void CheckpointCarnival1(u32 ptr, u16 item_id)
             //Checkpoint 1
             case 0x90:
                 ap_memory.pc.worlds[AP_CARNIVAL_L1].checkpoint_checks[0].ptr = ptr;
-                ap_memory.pc.worlds[AP_CARNIVAL_L1].checkpoint_checks[0].warp_ptr = 0x8030C390;
+                ap_memory.pc.worlds[AP_CARNIVAL_L1].checkpoint_checks[0].warp_ptr = 0x8030C600;
                 return;
             //Checkpoint 2
             case 0x91:
                 ap_memory.pc.worlds[AP_CARNIVAL_L1].checkpoint_checks[1].ptr = ptr;
-                ap_memory.pc.worlds[AP_CARNIVAL_L1].checkpoint_checks[1].warp_ptr = 0x8030C170;
+                ap_memory.pc.worlds[AP_CARNIVAL_L1].checkpoint_checks[1].warp_ptr = 0x8030C3E0;
                 return;
             //Checkpoint 3
             case 0x94:
                 ap_memory.pc.worlds[AP_CARNIVAL_L1].checkpoint_checks[2].ptr = ptr;
-                ap_memory.pc.worlds[AP_CARNIVAL_L1].checkpoint_checks[2].warp_ptr = 0x8030BF30;
+                ap_memory.pc.worlds[AP_CARNIVAL_L1].checkpoint_checks[2].warp_ptr = 0x8030C1A0;
                 return;
             //Checkpoint 4
             case 0x96:
                 ap_memory.pc.worlds[AP_CARNIVAL_L1].checkpoint_checks[3].ptr = ptr;
-                ap_memory.pc.worlds[AP_CARNIVAL_L1].checkpoint_checks[3].warp_ptr = 0x8030BC50;
+                ap_memory.pc.worlds[AP_CARNIVAL_L1].checkpoint_checks[3].warp_ptr = 0x8030BEC0;
                 return;
             default:
                 return;
@@ -918,7 +918,7 @@ void MonitorEventsCarnival1()
                 if(!ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[3].collected 
                     && ((*(u16*)door_open_offset) == 0xFF9B || (*(u16*)door_open_offset) == 0xFFFF)) // Switch not yet collected
                 {
-                    u8 not_set = (*(u8*)0x802FCDBF);
+                    u8 not_set = (*(u8*)0x802FC9FF); //FIXED checks to see if garabs spawned
                     if(not_set == 1)
                     {
                         (*(u32*)position_addr) = 0x40A00000;
@@ -990,7 +990,7 @@ void MonitorEventsCarnival1()
                 if(!ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[6].collected 
                     && ((*(u16*)door_open_offset) == 0xFF9B || (*(u16*)door_open_offset) == 0xFFFF)) // Switch not yet collected
                 {
-                    u8 not_set = (*(u8*)0x80303BAF);
+                    u8 not_set = (*(u8*)0x80303E1F); //FIXED
                     if(not_set == 1)
                     {
                         (*(u32*)position_addr) = 0x40A00000;
@@ -1022,7 +1022,7 @@ void MonitorEventsCarnival1()
                     carn1_sm = false;
                 }
             } 
-            if(ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[8].ptr != 0) // Rocket 1 (wmole)
+            if(ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[8].ptr != 0) // Rocket 1 (wmole) A0
             {
                 u32 position_addr = ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[8].ptr + 0x00B8;
                 u32 gate_ptr_offset = ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[8].ptr + 0x038;
@@ -1077,58 +1077,57 @@ void MonitorEventsCarnival1()
     }
 }
 
-void HitSwitchCarnival1()
+void HitSwitchCarnival1(u32 ptr)
 {
     if(gvr_current_map == MAP_CARNIVAL_1)
     {
-        u32 on_switch = (*(u32*)0x80316AF8);
-        if(on_switch != 0)
+        if(ptr != 0)
         {
             for(int i=0; i < 9; i++)
             {
-                if(ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr == ptr 
                     && i == 0) // gate
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr + 0x00B8;
                     (*(u32*)position_addr) = 0x43720000;
                     ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].collected = 1;
                 }
-                if(ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr == ptr 
                     && i == 2) // door 2
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr + 0x00B8;
                     (*(u32*)position_addr) = 0x44244000;
                     ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].collected = 1;
                 }
-                if(ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr == ptr 
                     && i == 5) // door 3
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr + 0x00B8;
                     (*(u32*)position_addr) = 0x44394000;
                     ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].collected = 1;
                 }
-                if(ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr == ptr 
                     && i == 8) // rocket ramp 1
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr + 0x00B8;
                     (*(u32*)position_addr) = 0x4430C000;
                     ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].collected = 1;
                 }
-                if(ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr == ptr 
                     && i == 3) // rocket ramp 2
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr + 0x00B8;
                     (*(u32*)position_addr) = 0x40A00000;
                     ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].collected = 1;
                 }
-                if(ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr == ptr 
                     && i == 6) // rocket ramp 3
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr + 0x00B8;
                     (*(u32*)position_addr) = 0x40A00000;
                     ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].collected = 1;
                 }
-                if(ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr == ptr 
                     && i == 7) // sm
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_CARNIVAL_L1].switch_checks[i].ptr + 0x00B8;

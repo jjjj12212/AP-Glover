@@ -463,7 +463,7 @@ void CheckpointInitAtlantis1()
     }
 }
 
-void CheckpointAtlantis1(u32 ptr, u16 item_id)
+void CheckpointAtlantis1(u32 ptr, u16 item_id) //FIXED
 {
     if(gvr_current_map == MAP_ATLANTIS_1)
     {
@@ -475,7 +475,7 @@ void CheckpointAtlantis1(u32 ptr, u16 item_id)
                 return;
             case 0x2E:
                 ap_memory.pc.worlds[AP_ATLANTIS_L1].checkpoint_checks[1].ptr = ptr;
-                ap_memory.pc.worlds[AP_ATLANTIS_L1].checkpoint_checks[1].warp_ptr = gvr_checkpoint_2;
+                ap_memory.pc.worlds[AP_ATLANTIS_L1].checkpoint_checks[1].warp_ptr = 0x80339330;
                 return;
             default:
                 return;
@@ -601,7 +601,7 @@ void MonitorEventsAtlantis1()
     }
 }
 
-void HitSwitchAtlantis1()
+void HitSwitchAtlantis1(u32 ptr)
 {
     if(gvr_current_map == MAP_ATLANTIS_1)
     {

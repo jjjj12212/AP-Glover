@@ -24,7 +24,7 @@
     void MonitorEventsSpace3();
     void PuzzleEventsSpace3(u32 ptr);
     bool PuzzleConditionsSpace3(u32 ptr);
-    void HitSwitchSpace3();
+    void HitSwitchSpace3(u32 ptr);
     void HitBallSwitchSpace3(u32 ptr);
     // //Enemies
     void EnemyInitSpace3();

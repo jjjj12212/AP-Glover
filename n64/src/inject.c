@@ -68,7 +68,7 @@ void pre_loop()
     ap_memory.pc.version_major = 1;
     ap_memory.pc.version_minor = 1;
     ap_memory.pc.version_patch = 1;
-    ap_memory.pc.steam_version = 0;
+    ap_memory.pc.steam_version = 1;
     InitAPWorlds();
     ap_memory.pc.id_gen = 1;
     gvr_double_jump_clear1 = 0;
@@ -84,10 +84,10 @@ void pre_loop()
   }
   if(gvr_current_map == 0x2C) //Menu Select
   {
-    (*(u16*)0x801F66AE) = 0x0000; //Remove UI
-    (*(u16*)0x801F6722) = 0x0000; //Remove UI
-    (*(u16*)0x801F6796) = 0x0000; //Remove UI
-    (*(u16*)0x801F680A) = 0x0000; //Remove UI
+    (*(u16*)0x801F70AE) = 0x0000; //FIXED Remove UI
+    (*(u16*)0x801F7122) = 0x0000; //FIXED Remove UI
+    (*(u16*)0x801F7196) = 0x0000; //FIXED Remove UI
+    (*(u16*)0x801F720A) = 0x0000; //FIXED Remove UI
   }
 
   if(gvr_fade_var == 0 && gvr_loaded_timer > 0 && gvr_bosscutscene == 0)
@@ -106,8 +106,8 @@ void pre_loop()
   if(!gotdjump && ap_memory.pc.items[AP_DOUBLE_JUMP])
   {
     gotdjump = true;
-    gvr_double_jump_clear1 = 0xAC20FC04;
-    gvr_double_jump_clear2 = 0xAC20FC04;
+    gvr_double_jump_clear1 = 0xAC200614;
+    gvr_double_jump_clear2 = 0xAC200614;
   }
   DialogTimer();
   if(gvr_current_map != 0xFF && gvr_current_map != 0x2B && gvr_current_map != 0x2C)
@@ -155,7 +155,7 @@ void pre_loop()
 
   VisitedTiphatsWayroom();
 
-  if(gvr_current_lives != 0xFFFFFFFF) //game over, pointers slowly becoming 0s.
+  if(gvr_current_lives != 0xFFFFFFFF) 
   {
     GaribAtlantis1Shiny();
     AllCollectedAtlantis1();
@@ -890,24 +890,27 @@ void collected_object(u32 ram_ptr_plus_18, u32 unknown_ptr, u32 unknown_ptr2, u3
   return gvr_fn_collected_object(ram_ptr_plus_18, unknown_ptr, unknown_ptr2, zero);
 }
 
-u32 collected_switch(u8 unkown, u32 obj_ptr)
+u32 collected_switch()
 {
-  HitSwitchAtlantis1(obj_ptr);
-  HitSwitchAtlantis2();
-  HitSwitchAtlantis3();
-  HitSwitchCarnival1();
-  HitSwitchCarnival2();
-  HitSwitchCarnival3();
-  HitSwitchPirates1();
-  HitSwitchPirates2();
-  HitSwitchPirates3();
-  HitSwitchPrehistoric2();
-  HitSwitchPrehistoric3();
-  HitSwitchFear1();
-  HitSwitchSpace1();
-  HitSwitchSpace3();
-  HitSwitchTraining();
-  return (*(u32*) 0x802903B0);
+  u32 map_info_ptr = (*(u32*) 0x80290DC0);
+  u32 active_switch = map_info_ptr + 0x178;
+  u32 switch_ptr = (*(u32*) active_switch);
+  HitSwitchAtlantis1(switch_ptr);
+  HitSwitchAtlantis2(switch_ptr);
+  HitSwitchAtlantis3(switch_ptr);
+  HitSwitchCarnival1(switch_ptr);
+  HitSwitchCarnival2(switch_ptr);
+  HitSwitchCarnival3(switch_ptr);
+  HitSwitchPirates1(switch_ptr);
+  HitSwitchPirates2(switch_ptr);
+  HitSwitchPirates3(switch_ptr);
+  HitSwitchPrehistoric2(switch_ptr);
+  HitSwitchPrehistoric3(switch_ptr);
+  HitSwitchFear1(switch_ptr);
+  HitSwitchSpace1(switch_ptr);
+  HitSwitchSpace3(switch_ptr);
+  HitSwitchTraining(switch_ptr);
+  return map_info_ptr; //FIXED
 }
 
 void ball_switch(u32 unkown, u32 ptr)
@@ -933,7 +936,7 @@ void ball_switch(u32 unkown, u32 ptr)
 
 void ball_switch_alt()
 {
-  u32 switch_ptr = (*(u32*)0x801FF810);
+  u32 switch_ptr = (*(u32*)0x80200220); //FIXED
   HitBallSwitchAtlantis2(switch_ptr);
   HitBallSwitchAtlantis3(switch_ptr);
   HitBallSwitchCarnival1(switch_ptr); 
@@ -1150,7 +1153,7 @@ void puzzle_spawn_garibs(u16 ggroup, float y)
 
 u32 puzzle_switch_condition(u32 puzzle_ptr)
 {
-  if(puzzle_ptr == 0x802FBB40) //Pirate 1 lighthouse
+  if(puzzle_ptr == 0x802FC400) //FIXED Pirate 1 lighthouse
   {
     if(ap_memory.pc.items[AP_PIRATES_L1_LIGHTHOUSE])
     {
@@ -1158,7 +1161,7 @@ u32 puzzle_switch_condition(u32 puzzle_ptr)
     }
     return 1;
   }
-  else if(puzzle_ptr == 0x802FC850) //Pirate 1 Treasure
+  else if(puzzle_ptr == 0x802FD110) //FIXED Pirate 1 Treasure
   {
     if(ap_memory.pc.items[AP_PIRATES_L1_CHEST])
     {
@@ -1166,7 +1169,7 @@ u32 puzzle_switch_condition(u32 puzzle_ptr)
     }
     return 1;
   }
-  else if(puzzle_ptr == 0x8030CBF0) //Pre 2 Platform 1
+  else if(puzzle_ptr == 0x8030CBF0) //FIXED Pre 2 Platform 1
   {
     if(ap_memory.pc.items[AP_PREHISTORIC_L2_PLATFORM_1])
     {
@@ -1174,20 +1177,20 @@ u32 puzzle_switch_condition(u32 puzzle_ptr)
     }
     return 1;
   }
-  else if(puzzle_ptr == 0x8031DA10 || puzzle_ptr == 0x8031D700 || puzzle_ptr == 0x8031DC80 || puzzle_ptr == 0x8031D3F0) //Monolith all
+  else if(puzzle_ptr == 0x8031DA10 || puzzle_ptr == 0x8031D700 || puzzle_ptr == 0x8031DC80 || puzzle_ptr == 0x8031D3F0) //FIXED Monolith all
   {
     return MonolithsPrehistoric3(puzzle_ptr);
   }
-  return (*(u32*)0x803237E0);
+  return (*(u32*)0x803237E0); //??
 }
 
-void puzzle_activate(u32 act_ptr)
+void puzzle_activate(u32 act_ptr, u16 puzzle_id)
 {
   if(gvr_current_map == MAP_ATLANTIS_2)
   {
-    return PuzzleEventsAtlantis2(act_ptr);
+    return PuzzleEventsAtlantis2(act_ptr, puzzle_id);
   }
-  if(act_ptr == 0x8031E430 && gvr_current_map == MAP_PREHISTORIC_3)
+  if(act_ptr == 0x8031E430 && gvr_current_map == MAP_PREHISTORIC_3) //FIXED
   {
     return;
   }
@@ -1224,11 +1227,11 @@ void chicken_check(u32 ptr1, u32 ptr2)
   return gvr_fn_chicken(ptr1, ptr2);
 }
 
-bool puzzle_condition(u32 act_ptr)
+bool puzzle_condition(u32 act_ptr, u8 puzzle_id)
 {
   if(gvr_current_map == MAP_ATLANTIS_2)
   {
-    if(PuzzleConditionsAtlantis2(act_ptr))
+    if(PuzzleConditionsAtlantis2(act_ptr, puzzle_id))
     {
       return true;
     }
@@ -1398,20 +1401,20 @@ void garib_sounds(u32 unknown)
   }
 }
 
-void PlatformSwitch(u32 platform_ptr)
+void PlatformSwitch(u32 platform_ptr) //FIXED
 {
   if(platform_ptr == 0x80306000 && gvr_current_map == MAP_PIRATES_2)
   {
-      util_inject(UTIL_INJECT_RAW, 0x801748F8, 0x94420050, 0);
-      util_inject(UTIL_INJECT_RAW, 0x80174A08, 0x84430050, 0);
-      util_inject(UTIL_INJECT_RAW, 0x80174A54, 0xA4620050, 0);
-      util_inject(UTIL_INJECT_RAW, 0x801749F8, 0x3C028029, 0);
-      util_inject(UTIL_INJECT_RAW, 0x801749FC, 0x8C4203B0, 0);
+      util_inject(UTIL_INJECT_RAW, 0x80174D0C, 0x94420050, 0); //FIXED
+      util_inject(UTIL_INJECT_RAW, 0x80174E1C, 0x84430050, 0); //FIXED
+      util_inject(UTIL_INJECT_RAW, 0x80174E68, 0xA4620050, 0); //FIXED
+      util_inject(UTIL_INJECT_RAW, 0x80174E0C, 0x3C028029, 0); //FIXED
+      util_inject(UTIL_INJECT_RAW, 0x80174E10, 0x8C420DC0, 0); //FIXED
 
-      util_inject(UTIL_INJECT_RAW, 0x8015A7E0, 0x24030001, 0);
-      util_inject(UTIL_INJECT_RAW, 0x8015A7E4, 0xA4430050, 0);
-      util_inject(UTIL_INJECT_RAW, 0x8015959C, 0x24030001, 0);
-      util_inject(UTIL_INJECT_RAW, 0x801595A0, 0xA4430050, 0);
+      util_inject(UTIL_INJECT_RAW, 0x8015AD54, 0x24030001, 0); //FIXED
+      util_inject(UTIL_INJECT_RAW, 0x8015AD58, 0xA4430050, 0); //FIXED
+      util_inject(UTIL_INJECT_RAW, 0x80159A9C, 0x24030001, 0); //FIXED
+      util_inject(UTIL_INJECT_RAW, 0x80159AA0, 0xA4430050, 0); //FIXED
   }
 }
 
@@ -1437,158 +1440,155 @@ u32 inject_hooks() {
   AP_MEMORY_PTR = &ap_memory;
   //Prepare inject loops
   util_inject(UTIL_INJECT_FUNCTION, 0x8040028C, (u32)pre_loop, 1);
-  util_inject(UTIL_INJECT_JUMP, 0x8013DC10, 0x80400284, 1);
-  util_inject(UTIL_INJECT_JUMP, 0x804002E4, 0x80400284, 1);
-  util_inject(UTIL_INJECT_JUMP, 0x80400308, 0x80400284, 1);
 
   //disable Inputs for AP Moves
-  util_inject(UTIL_INJECT_FUNCTION, 0x8017312C, (u32)can_input, 0);
-  util_inject(UTIL_INJECT_FUNCTION, 0x8016BF14, (u32)can_input, 0);
+  util_inject(UTIL_INJECT_FUNCTION, 0x80173540, (u32)can_input, 0); //FIXED
+  util_inject(UTIL_INJECT_FUNCTION, 0x8016C1B4, (u32)can_input, 0); //FIXED
 
   //diable quickswap
-  util_inject(UTIL_INJECT_FUNCTION, 0x8016A91C, (u32)can_quick_swap, 1);
-  util_inject(UTIL_INJECT_RAW, 0x8016A924, 0x1002000D, 1);
+  util_inject(UTIL_INJECT_FUNCTION, 0x8016ABBC, (u32)can_quick_swap, 1); //FIXED
+  util_inject(UTIL_INJECT_RAW, 0x8016ABC4, 0x1002000D, 1); //FIXED
 
   //changing balls
-  util_inject(UTIL_INJECT_FUNCTION, 0x801B3CF0, (u32)can_change_ball, 0);
-  util_inject(UTIL_INJECT_FUNCTION, 0x801ADAC0, (u32)can_change_ball, 0);
-  util_inject(UTIL_INJECT_FUNCTION, 0x8018DA7C, (u32)force_change_ball, 0);
+  util_inject(UTIL_INJECT_FUNCTION, 0x801B45D4, (u32)can_change_ball, 0); //FIXED
+  util_inject(UTIL_INJECT_FUNCTION, 0x801AE390, (u32)can_change_ball, 0); //FIXED
+  util_inject(UTIL_INJECT_FUNCTION, 0x8018E2DC, (u32)force_change_ball, 0); //FIXED
 
   //Start with AP Ball
-  util_inject(UTIL_INJECT_FUNCTION, 0x8016A9D8, (u32)start_with_APball, 1);
+  util_inject(UTIL_INJECT_FUNCTION, 0x8016AC78, (u32)start_with_APball, 1); //FIXED
 
   //disable in-game goals
-  util_inject(UTIL_INJECT_RAW, 0x801281C4, (u32)0, 0);
+  util_inject(UTIL_INJECT_RAW, 0x801284D0, (u32)0, 0); //FIXED
 
   /** hijack objects block **/
   //Garibs, Life and Switches
-  util_inject(UTIL_INJECT_FUNCTION, 0x801404F8, (u32)init_objects, 1);
+  util_inject(UTIL_INJECT_FUNCTION, 0x801409E8, (u32)init_objects, 1); //FIXED
   //collected Garibs and Life
-  util_inject(UTIL_INJECT_FUNCTION, 0x8018BB9C, (u32)collected_object, 0);
-  util_inject(UTIL_INJECT_FUNCTION, 0x801AB50C, (u32)collected_object, 0); //Carnival Bonus Garibs
-  util_inject(UTIL_INJECT_FUNCTION, 0x801AB4CC, (u32)collected_object, 0); //Carnival Bonus Life
+  util_inject(UTIL_INJECT_FUNCTION, 0x8018C3FC, (u32)collected_object, 0); //FIXED
+  util_inject(UTIL_INJECT_FUNCTION, 0x801ABDCC, (u32)collected_object, 0); //FIXED Carnival Bonus Garibs
+  util_inject(UTIL_INJECT_FUNCTION, 0x801ABD8C, (u32)collected_object, 0); //FIXED Carnival Bonus Life
 
 
   //Spawned Garibs from Enemies
-  util_inject(UTIL_INJECT_FUNCTION, 0x80195E94, (u32)spawned_object, 0);
+  util_inject(UTIL_INJECT_FUNCTION, 0x80196700, (u32)spawned_object, 0); //FIXED
   if(ap_memory.pc.settings.garib_logic != 0) // don't increase Garib Counter
   {
-    util_inject(UTIL_INJECT_RAW, 0x8018BEB8, (u32) 0, 0);
-    util_inject(UTIL_INJECT_FUNCTION, 0x8018BE88, (u32)garib_sounds, 1);
+    util_inject(UTIL_INJECT_RAW, 0x8018C718, (u32) 0, 0); //FIXED
+    util_inject(UTIL_INJECT_FUNCTION, 0x8018C6E8, (u32)garib_sounds, 1); //FIXED
   }
-  util_inject(UTIL_INJECT_RAW, 0x8018DF84, (u32) 0, 0); // Don't increase Life when getting life
-  util_inject(UTIL_INJECT_RAW, 0x8018E0D8, (u32) 0, 0); // Don't increase Life getting all garibs?
-  util_inject(UTIL_INJECT_RAW, 0x8018E340, (u32) 0, 0); // Don't increase Life getting all garibs
+  util_inject(UTIL_INJECT_RAW, 0x8018E7E4, (u32) 0, 0); //FIXED Don't increase Life when getting life
+  util_inject(UTIL_INJECT_RAW, 0x8018E938, (u32) 0, 0); //FIXED Don't increase Life getting all garibs?
+  util_inject(UTIL_INJECT_RAW, 0x8018EBA0, (u32) 0, 0); //FIXED Don't increase Life getting all garibs
 
   //hijack tiphats
-  util_inject(UTIL_INJECT_FUNCTION, 0x801838A8, (u32)init_tiphats, 0);
+  util_inject(UTIL_INJECT_FUNCTION, 0x80184108, (u32)init_tiphats, 0); //FIXED
   //talk to tuiphat
-  util_inject(UTIL_INJECT_FUNCTION, 0x801B7FFC, (u32)collect_tiphats, 0);
+  util_inject(UTIL_INJECT_FUNCTION, 0x801B88EC, (u32)collect_tiphats, 0); //FIXED
   //hijack checkpoint
-  util_inject(UTIL_INJECT_FUNCTION, 0x80186E9C, (u32)init_checkpoint, 0);
+  util_inject(UTIL_INJECT_FUNCTION, 0x801876FC, (u32)init_checkpoint, 0); //FIXED
   // hijack enemies
-  util_inject(UTIL_INJECT_FUNCTION, 0x80191724, (u32)init_enemies, 0);
-  util_inject(UTIL_INJECT_FUNCTION, 0x8015D080, (u32)defeated_enemy, 0);
+  util_inject(UTIL_INJECT_FUNCTION, 0x80191F84, (u32)init_enemies, 0); //FIXED
+  util_inject(UTIL_INJECT_FUNCTION, 0x8015D600, (u32)defeated_enemy, 0); //FIXED
 
   /** EO objects */
 
   //Shuffle checkpoints
   if(ap_memory.pc.settings.randomize_checkpoints != 0) // don't check starting checkpoint
   {
-    util_inject(UTIL_INJECT_RAW, 0x80187124, (u32) 0, 0);
-    util_inject(UTIL_INJECT_FUNCTION, 0x80174828, (u32)lose_life, 1);
+    util_inject(UTIL_INJECT_RAW, 0x80187984, (u32) 0, 0); //FIXED
+    util_inject(UTIL_INJECT_FUNCTION, 0x80174C3C, (u32)lose_life, 1); //FIXED
   }
   if(ap_memory.pc.settings.randomize_switches != 0)
   {
     if(gvr_current_map == MAP_CARNIVAL_BONUS || gvr_current_map == MAP_FORTRESS_BONUS || gvr_current_map == MAP_FORTRESS_BOSS
       || gvr_current_map == MAP_SPACE_BOSS_1 || gvr_current_map == MAP_SPACE_BOSS_2 || gvr_current_map == MAP_SPACE_BOSS_3)
     {
-      util_inject(UTIL_INJECT_RAW, 0x801748F8, 0x94420050, 0);
-      util_inject(UTIL_INJECT_RAW, 0x80174A08, 0x84430050, 0);
-      util_inject(UTIL_INJECT_RAW, 0x80174A54, 0xA4620050, 0);
-      util_inject(UTIL_INJECT_RAW, 0x801749F8, 0x3C028029, 0);
-      util_inject(UTIL_INJECT_RAW, 0x801749FC, 0x8C4203B0, 0);
+      util_inject(UTIL_INJECT_RAW, 0x80174D0C, 0x94420050, 0); //FIXED
+      util_inject(UTIL_INJECT_RAW, 0x80174E1C, 0x84430050, 0); //FIXED
+      util_inject(UTIL_INJECT_RAW, 0x80174E68, 0xA4620050, 0); //FIXED
+      util_inject(UTIL_INJECT_RAW, 0x80174E0C, 0x3C028029, 0); //FIXED
+      util_inject(UTIL_INJECT_RAW, 0x80174E10, 0x8C420DC0, 0); //FIXED
 
-      util_inject(UTIL_INJECT_RAW, 0x8015A7E0, 0x24030001, 0);
-      util_inject(UTIL_INJECT_RAW, 0x8015A7E4, 0xA4430050, 0);
-      util_inject(UTIL_INJECT_RAW, 0x8015959C, 0x24030001, 0);
-      util_inject(UTIL_INJECT_RAW, 0x801595A0, 0xA4430050, 0);
+      util_inject(UTIL_INJECT_RAW, 0x8015AD54, 0x24030001, 0); //FIXED
+      util_inject(UTIL_INJECT_RAW, 0x8015AD58, 0xA4430050, 0); //FIXED
+      util_inject(UTIL_INJECT_RAW, 0x80159A9C, 0x24030001, 0); //FIXED
+      util_inject(UTIL_INJECT_RAW, 0x80159AA0, 0xA4430050, 0); //FIXED
     }
     else
     {
-      util_inject(UTIL_INJECT_RAW, 0x801748F8, 0x2402FFFF, 0);
-      util_inject(UTIL_INJECT_RAW, 0x80174A08, 0x2403FFFF, 0);
-      util_inject(UTIL_INJECT_RAW, 0x80174A54, (u32) 0, 0);
-      util_inject(UTIL_INJECT_FUNCTION, 0x801749F8, (u32)collected_switch, 1);
+      util_inject(UTIL_INJECT_RAW, 0x80174D0C, 0x2402FFFF, 0); //FIXED
+      util_inject(UTIL_INJECT_RAW, 0x80174E1C, 0x2403FFFF, 0); //FIXED
+      util_inject(UTIL_INJECT_RAW, 0x80174E68, (u32) 0, 0); //FIXED
+      util_inject(UTIL_INJECT_FUNCTION, 0x80174E0C, (u32)collected_switch, 1); //FIXED
 
-      util_inject(UTIL_INJECT_FUNCTION, 0x8015A7E0, (u32)ball_switch, 1); //Ball Switch alt
-      util_inject(UTIL_INJECT_FUNCTION, 0x8015959C, (u32)ball_switch_alt, 1); //Ball Switch alt
+      util_inject(UTIL_INJECT_FUNCTION, 0x8015AD54, (u32)ball_switch, 1); //FIXED Ball Switch
+      util_inject(UTIL_INJECT_FUNCTION, 0x80159A9C, (u32)ball_switch_alt, 1); //FIXED NEEDS TESTING Ball Switch alt
 
-      util_inject(UTIL_INJECT_FUNCTION, 0x80172524, (u32)PlatformSwitchDisplaced, 1); //Pirate 2 Platform fix
+      util_inject(UTIL_INJECT_FUNCTION, 0x80172920, (u32)PlatformSwitchDisplaced, 1); //FIXED Pirate 2 Platform fix
     }
-    util_inject(UTIL_INJECT_FUNCTION, 0x8018F408, (u32)puzzle_spawn_garibs, 1);
-    util_inject(UTIL_INJECT_FUNCTION, 0x80190B54, (u32)puzzle_switch_condition, 1);
-    util_inject(UTIL_INJECT_RAW, 0x80190B64, (u32)0, 0);
+    util_inject(UTIL_INJECT_FUNCTION, 0x8018FC68, (u32)puzzle_spawn_garibs, 1); //FIXED
+    util_inject(UTIL_INJECT_FUNCTION, 0x801913B4, (u32)puzzle_switch_condition, 1); //FIXED
+    util_inject(UTIL_INJECT_RAW, 0x801913C4, (u32)0, 0); //FIXED
 
-    util_inject(UTIL_INJECT_FUNCTION, 0x8018E830, (u32)puzzle_condition, 0);
-    util_inject(UTIL_INJECT_FUNCTION, 0x8018E848, (u32)puzzle_activate, 0);
+    util_inject(UTIL_INJECT_FUNCTION, 0x8018F090, (u32)puzzle_condition, 0); //FIXED
+    util_inject(UTIL_INJECT_FUNCTION, 0x8018F0A8, (u32)puzzle_activate, 0); //FIXED
 
   }
   //Hijack Potions
-  util_inject(UTIL_INJECT_FUNCTION, 0x8018C490, (u32)ball_powerup, 1); 
-  util_inject(UTIL_INJECT_FUNCTION, 0x8018EEA0, (u32)spawned_potion, 0);
+  util_inject(UTIL_INJECT_FUNCTION, 0x8018CCF0, (u32)ball_powerup, 1); //FIXED
+  util_inject(UTIL_INJECT_FUNCTION, 0x8018F700, (u32)spawned_potion, 0); //FIXED
 
   //deathlink
-  util_inject(UTIL_INJECT_FUNCTION, 0x801721A8, (u32)deathlink_trigger, 1);
-  util_inject(UTIL_INJECT_FUNCTION, 0x80174128, (u32)deathlink_trigger, 1);
-  util_inject(UTIL_INJECT_FUNCTION, 0x801B0D94, (u32)deathlink_trigger, 1);
+  util_inject(UTIL_INJECT_FUNCTION, 0x801725A4, (u32)deathlink_trigger, 1); //FIXED
+  util_inject(UTIL_INJECT_FUNCTION, 0x8017453C, (u32)deathlink_trigger, 1); //FIXED
+  util_inject(UTIL_INJECT_FUNCTION, 0x801B1664, (u32)deathlink_trigger, 1); //FIXED
 
   //No more Lightning flashes
-  util_inject(UTIL_INJECT_RAW, 0x801BB2E0, (u32)0, 0); 
+  util_inject(UTIL_INJECT_RAW, 0x801BBBD0, (u32)0, 0); //FIXED
 
-  util_inject(UTIL_INJECT_FUNCTION, 0x801A6398, (u32)chicken_check, 0);
+  util_inject(UTIL_INJECT_FUNCTION, 0x801A6C5C, (u32)chicken_check, 0); //FIXED
 
   //Training Grounds Fix when ball is overworld
-  util_inject(UTIL_INJECT_RAW, 0x80124C54, (u32)0x10420011, 0); 
+  util_inject(UTIL_INJECT_RAW, 0x80124F48, (u32)0x10420011, 0); //FIXED
 
   if(ap_memory.pc.settings.checkpoint_items)
   {
-    util_inject(UTIL_INJECT_FUNCTION, 0x80126C74, (u32)checkpointItemPauseSelectDisplaced, 1); //Selecting Checkpoint in pause menu
-    util_inject(UTIL_INJECT_RAW, 0x80126C7C, (u32)0, 0);
-    util_inject(UTIL_INJECT_RAW, 0x80126C80, (u32)0, 0);
+    util_inject(UTIL_INJECT_FUNCTION, 0x80127098, (u32)checkpointItemPauseSelectDisplaced, 1); //FIXED Selecting Checkpoint in pause menu
+    util_inject(UTIL_INJECT_RAW, 0x801270A0, (u32)0, 0); //FIXED
+    util_inject(UTIL_INJECT_RAW, 0x801270A4, (u32)0, 0); //FIXED
 
-    util_inject(UTIL_INJECT_FUNCTION, 0x80126D8C, (u32)checkpointItemPauseSelectDisplaced2, 1); //Selecting Checkpoint in pause menu in Carn3
-    util_inject(UTIL_INJECT_RAW, 0x80126D94, (u32)0, 0);
-    util_inject(UTIL_INJECT_RAW, 0x80126D98, (u32)0, 0);
+    util_inject(UTIL_INJECT_FUNCTION, 0x80126F80, (u32)checkpointItemPauseSelectDisplaced2, 1); //FIXED Selecting Checkpoint in pause menu in Carn3
+    util_inject(UTIL_INJECT_RAW, 0x80126F88, (u32)0, 0); //FIXED
+    util_inject(UTIL_INJECT_RAW, 0x80126F8C, (u32)0, 0); //FIXED
 
-    util_inject(UTIL_INJECT_FUNCTION, 0x80126A38, (u32)checkpointItemPauseDisplaced, 1); //Pausing
-    util_inject(UTIL_INJECT_RAW, 0x80126A40, (u32)0, 0);
-    util_inject(UTIL_INJECT_RAW, 0x80126A44, (u32)0, 0);
+    util_inject(UTIL_INJECT_FUNCTION, 0x80126D44, (u32)checkpointItemPauseDisplaced, 1); //FIXED Pausing
+    util_inject(UTIL_INJECT_RAW, 0x80126D4C, (u32)0, 0); //FIXED
+    util_inject(UTIL_INJECT_RAW, 0x80126D50, (u32)0, 0); //FIXED
 
-    util_inject(UTIL_INJECT_RAW, 0x8017E43C, (u32)0, 0); //don't autochange checkpoint when collecting checkpoint location
+    util_inject(UTIL_INJECT_RAW, 0x8017E84C, (u32)0, 0); //FIXED don't autochange checkpoint when collecting checkpoint location
   }
 
   if(ap_memory.pc.settings.tip_hints)
   {
-    util_inject(UTIL_INJECT_FUNCTION, 0x801B8698, (u32)TipTextDisplaced, 1);
-    util_inject(UTIL_INJECT_RAW, 0x801B8644, (u32)0x24020000, 0);
+    util_inject(UTIL_INJECT_FUNCTION, 0x801B8F88, (u32)TipTextDisplaced, 1); //FIXED
+    util_inject(UTIL_INJECT_RAW, 0x801B8F34, (u32)0x24020000, 0); //FIXED
   }
 
   //Star Bonus Fix
-  util_inject(UTIL_INJECT_RAW, 0x80128DA8, (u32)0x10600011, 0);
-  util_inject(UTIL_INJECT_RAW, 0x80128DAC, (u32)0x24060000, 0);
+  util_inject(UTIL_INJECT_RAW, 0x80129128, (u32)0x10600011, 0); //FIXED
+  util_inject(UTIL_INJECT_RAW, 0x8012912C, (u32)0x24060000, 0); //FIXED
 
   if(ap_memory.pc.settings.portals)
   {
-    util_inject(UTIL_INJECT_FUNCTION, 0x801202D0, (u32)PortalBarrierDisplaced, 1);
+    util_inject(UTIL_INJECT_FUNCTION, 0x80120524, (u32)PortalBarrierDisplaced, 1); //FIXED
   }
 
   //File Select Hooks
-  util_inject(UTIL_INJECT_RAW, 0x80110E64, (u32)0x2A020002, 0); //Remove text from file 3, 4, 5 and 6
-  util_inject(UTIL_INJECT_RAW, 0x80110C50, (u32)0x28420001, 0); //Remove text from file 3, 4, 5 and 6
-  util_inject(UTIL_INJECT_RAW, 0x80112238, (u32)0, 0); // FIXED don't go to file 3 if both files exists
-  util_inject(UTIL_INJECT_FUNCTION, 0x80119830, (u32)NewGame, 0); //New game on Normal
-  util_inject(UTIL_INJECT_FUNCTION, 0x801197D4, (u32)NewGame, 0); //New game on Easy
+  util_inject(UTIL_INJECT_RAW, 0x80110FAC, (u32)0x2A020002, 0); //FIXED Remove text from file 3, 4, 5 and 6
+  util_inject(UTIL_INJECT_RAW, 0x80110D98, (u32)0x28420001, 0); //FIXED Remove text from file 3, 4, 5 and 6
+  util_inject(UTIL_INJECT_RAW, 0x80112398, (u32)0, 0); // FIXED don't go to file 3 if both files exists
+  util_inject(UTIL_INJECT_FUNCTION, 0x801199B0, (u32)NewGame, 0); //FIXED New game on Normal
+  util_inject(UTIL_INJECT_FUNCTION, 0x80119954, (u32)NewGame, 0); //FIXED New game on Easy
 
   return 0;
 }

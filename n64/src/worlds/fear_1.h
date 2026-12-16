@@ -23,7 +23,7 @@
     void SwitchFear1(u32 ptr, u16 obj_type, u16 item_id);
     void MonitorEventsFear1();
     void PuzzleEventsFear1(u32 ptr);
-    void HitSwitchFear1();
+    void HitSwitchFear1(u32 ptr);
     void HitBallSwitchFear1(u32 ptr);
     // //Enemies
     void EnemyInitFear1();

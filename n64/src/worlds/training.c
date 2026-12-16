@@ -274,16 +274,15 @@ void MonitorEventsTraining()
     }
 }
 
-void HitSwitchTraining()
+void HitSwitchTraining(u32 ptr)
 {
     if(gvr_current_map == MAP_TRAINING)
     {
-        u32 on_switch = (*(u32*)0x8031D278);
-        if(on_switch != 0)
+        if(ptr != 0)
         {
             for(int i=0; i < 3; i++)
             {
-                if(ap_memory.pc.worlds[AP_TRAINING_WORLD].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_TRAINING_WORLD].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_TRAINING_WORLD].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_TRAINING_WORLD].switch_checks[i].ptr == ptr 
                     && i == 1) // sign switch
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_TRAINING_WORLD].switch_checks[i].ptr + 0x00B8;

@@ -589,12 +589,12 @@ void CheckpointPrehistoric1(u32 ptr, u16 item_id)
             //Checkpoint 2
             case 0xB0:
                 ap_memory.pc.worlds[AP_PREHISTORIC_L1].checkpoint_checks[1].ptr = ptr;
-                ap_memory.pc.worlds[AP_PREHISTORIC_L1].checkpoint_checks[1].warp_ptr = 0x80315A50;
+                ap_memory.pc.worlds[AP_PREHISTORIC_L1].checkpoint_checks[1].warp_ptr = 0x80315B50;
                 return;
             //Checkpoint 3
             case 0xB7:
                 ap_memory.pc.worlds[AP_PREHISTORIC_L1].checkpoint_checks[2].ptr = ptr;
-                ap_memory.pc.worlds[AP_PREHISTORIC_L1].checkpoint_checks[2].warp_ptr = 0x80311140;
+                ap_memory.pc.worlds[AP_PREHISTORIC_L1].checkpoint_checks[2].warp_ptr = 0x80311240;
                 return;
                 default:
                     return;

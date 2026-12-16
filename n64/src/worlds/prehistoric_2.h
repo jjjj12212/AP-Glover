@@ -22,7 +22,7 @@
     void SwitchInitPrehistoric2();
     void SwitchPrehistoric2(u32 ptr, u16 obj_type, u16 item_id);
     void MonitorEventsPrehistoric2();
-    void HitSwitchPrehistoric2();
+    void HitSwitchPrehistoric2(u32 ptr);
     void HitBallSwitchPrehistoric2(u32 ptr);
     //Enemies
     void EnemyInitPrehistoric2();

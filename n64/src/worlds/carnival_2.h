@@ -29,7 +29,7 @@
     void SwitchCarnival2(u32 ptr, u16 obj_type, u16 item_id);
     void SwitchTeethCarnival2();
     void MonitorEventsCarnival2();
-    void HitSwitchCarnival2();
+    void HitSwitchCarnival2(u32 ptr);
     void HitBallSwitchCarnival2(u32 ptr);
     //Enemies
     void EnemyInitCarnival2();

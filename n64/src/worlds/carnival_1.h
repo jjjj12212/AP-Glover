@@ -28,7 +28,7 @@
     void SwitchInitCarnival1();
     void SwitchCarnival1(u32 ptr, u16 obj_type, u16 item_id);
     void MonitorEventsCarnival1();
-    void HitSwitchCarnival1();
+    void HitSwitchCarnival1(u32 ptr);
     void HitBallSwitchCarnival1(u32 ptr);
     //Enemies
     void EnemyInitCarnival1();

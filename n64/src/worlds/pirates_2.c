@@ -498,7 +498,7 @@ void CheckpointInitPirates2()
     }
 }
 
-void CheckpointPirates2(u32 ptr, u16 item_id)
+void CheckpointPirates2(u32 ptr, u16 item_id) //FIXED
 {
     if(gvr_current_map == MAP_PIRATES_2)
     {
@@ -707,14 +707,13 @@ void MonitorEventsPirates2()
     }
 }
 
-void HitSwitchPirates2()
+void HitSwitchPirates2(u32 ptr)
 {
     if(gvr_current_map == MAP_PIRATES_2)
     {
-        u32 on_switch = (*(u32*)0x8031EC38);
-        if(on_switch != 0)
+        if(ptr != 0)
         {
-            if(ap_memory.pc.worlds[AP_PIRATES_L2].switch_checks[0].ptr != 0 && ap_memory.pc.worlds[AP_PIRATES_L2].switch_checks[0].ptr == on_switch) // drain water
+            if(ap_memory.pc.worlds[AP_PIRATES_L2].switch_checks[0].ptr != 0 && ap_memory.pc.worlds[AP_PIRATES_L2].switch_checks[0].ptr == ptr) // drain water
             {
                 u32 position_addr = ap_memory.pc.worlds[AP_PIRATES_L2].switch_checks[0].ptr + 0x00B8;
                 (*(u32*)position_addr) = 0x435F0000;

@@ -785,6 +785,12 @@ void MonitorEventsSpace3()
                 if(gate_ptr > 0x80000000)
                 {
                     u32 door_open_offset = gate_ptr + 0x0050;
+                    //if(!space3_sign && ap_memory.pc.items[AP_SPACE_L3_SIGN])
+                    //{
+                    //    (*(u16*)door_open_offset) = 0x0001;
+                    //    (*(u32*)position_addr) = 0x42E4C45E;
+                    //    space3_sign = true;
+                    //}
                     if(!ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[2].collected 
                         && (*(u16*)door_open_offset) == 0xFF9B) // Switch not yet collected
                     {
@@ -876,30 +882,29 @@ void PuzzleEventsSpace3(u32 ptr)
     return gvr_fn_activate_puzzle(ptr);
 }
 
-void HitSwitchSpace3()
+void HitSwitchSpace3(u32 ptr)
 {
     if(gvr_current_map == MAP_SPACE_3)
     {
-        u32 on_switch = (*(u32*)0x80316FC8);
-        if(on_switch != 0)
+        if(ptr != 0)
         {
             for(int i=0; i < 6; i++)
             {
-                if(ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].ptr == ptr 
                     && i == 2) // conveyor
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].ptr + 0x00B8;
                     (*(u32*)position_addr) = 0x42E4C45E;
                     ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].collected = 1;
                 }
-                if(ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].ptr == ptr 
                     && i == 0) // red switch
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].ptr + 0x00B8;
                     (*(u32*)position_addr) = 0x439CEB64;
                     ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].collected = 1;
                 }
-                if(ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].ptr == ptr 
                     && i == 5 && space3_magnet_timer == 0) // magnet switch
                 {
                     u32 position_addr = ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].ptr + 0x00B8;

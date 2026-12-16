@@ -475,7 +475,7 @@ void CheckpointInitAtlantis2()
     }
 }
 
-void CheckpointAtlantis2(u32 ptr, u16 item_id)
+void CheckpointAtlantis2(u32 ptr, u16 item_id) //FIXED
 {
     if(gvr_current_map == MAP_ATLANTIS_2)
     {
@@ -487,11 +487,11 @@ void CheckpointAtlantis2(u32 ptr, u16 item_id)
                 return;
             case 0x0145:
                 ap_memory.pc.worlds[AP_ATLANTIS_L2].checkpoint_checks[1].ptr = ptr;
-                ap_memory.pc.worlds[AP_ATLANTIS_L2].checkpoint_checks[1].warp_ptr = 0x803249F0;
+                ap_memory.pc.worlds[AP_ATLANTIS_L2].checkpoint_checks[1].warp_ptr = 0x803248F0;
                 return;
             case 0x017B:
                 ap_memory.pc.worlds[AP_ATLANTIS_L2].checkpoint_checks[2].ptr = ptr;
-                ap_memory.pc.worlds[AP_ATLANTIS_L2].checkpoint_checks[2].warp_ptr = 0x80322BF0;
+                ap_memory.pc.worlds[AP_ATLANTIS_L2].checkpoint_checks[2].warp_ptr = 0x80322AF0;
                 return;
             default:
                 return;
@@ -614,24 +614,24 @@ void SwitchBlockAtlantis2(u32 ptr, u16 obj_type, u16 item_id)
     }
 }
 
-void PuzzleEventsAtlantis2(u32 ptr)
+void PuzzleEventsAtlantis2(u32 ptr, u16 puzzle_id) // FIXED?
 {
-    if(ptr == 0x80330870)
+    if(puzzle_id == 0x006B) // FIXED
     {
         ap_memory.pc.worlds[AP_ATLANTIS_L2].switch_checks[1].collected = 1;
         return;
     }   
-    if(!atl2_water_rise && ap_memory.pc.items[AP_ATLANTIS_L2_RAISE_WATER] && (ptr != 0x80329930 && ptr != 0x80330A60))
+    if(!atl2_water_rise && ap_memory.pc.items[AP_ATLANTIS_L2_RAISE_WATER])
     {
         atl2_water_rise = true;
-        return gvr_fn_activate_puzzle(0x80330870);
+        return gvr_fn_activate_puzzle(0x80330770); //FIXED
     }
     return gvr_fn_activate_puzzle(ptr);
 }
 
-bool PuzzleConditionsAtlantis2(u32 ptr)
+bool PuzzleConditionsAtlantis2(u32 ptr, u16 puzzle_id) //FIXED?
 {
-    if(ptr == 0x80330938 && ap_memory.pc.items[AP_ATLANTIS_L2_RAISE_WATER] && !atl2_water_rise) //override this ptr
+    if(puzzle_id == 0x006B && ap_memory.pc.items[AP_ATLANTIS_L2_RAISE_WATER] && !atl2_water_rise) //FIXED? override this ptr
     {
         return true;
     } 
@@ -674,30 +674,6 @@ void MonitorEventsAtlantis2()
                     atl2_gate_open = true;
                 }
             }
-            // if(ap_memory.pc.worlds[AP_ATLANTIS_L2].switch_checks[1].ptr != 0) //Raise Water and platform
-            // {
-            //     if(!atl2_water_rise && ap_memory.pc.items[AP_ATLANTIS_L2_RAISE_WATER])
-            //     {
-            //         u32 action_offset = ap_memory.pc.worlds[AP_ATLANTIS_L2].switch_checks[1].ptr + 0x5C;
-            //         (*(u32*)action_offset) = 1;
-            //         u32 drain_ptr = ap_memory.pc.worlds[AP_ATLANTIS_L2].switch_checks[1].ptr + 0x34;
-            //         u32 drain_offset = (*(u32*)drain_ptr) + 0x0008;
-            //         (*(u16*)drain_offset) = 0x0000;
-
-            //         u32 raise_ptr_offset = drain_offset - 0x0004;
-            //         u32 raise_offset = (*(u32*)raise_ptr_offset) + 0x0008;
-            //         (*(u16*)raise_offset) = 0x0000;
-
-            //         u32 lift_ptr_offset = raise_offset - 0x0004;
-            //         u32 lift_offset = (*(u32*)lift_ptr_offset) + 0x0008;
-            //         (*(u16*)lift_offset) = 0x0000;
-
-            //         u32 last_ptr_offset = lift_offset - 0x0004;
-            //         u32 last_offset = (*(u32*)last_ptr_offset) + 0x0008;
-            //         (*(u16*)last_offset) = 0x0000;
-            //         atl2_water_rise = true;
-            //     }
-            // }
             if(ap_memory.pc.worlds[AP_ATLANTIS_L2].switch_checks[2].ptr != 0) // Lower Water
             {
                 u32 position_addr = ap_memory.pc.worlds[AP_ATLANTIS_L2].switch_checks[2].ptr + 0x00B8;
@@ -728,16 +704,15 @@ void MonitorEventsAtlantis2()
     }
 }
 
-void HitSwitchAtlantis2()
+void HitSwitchAtlantis2(u32 ptr)
 {
     if(gvr_current_map == MAP_ATLANTIS_2)
     {
-        u32 on_switch = (*(u32*)0x80335508);
-        if(on_switch != 0)
+        if(ptr != 0)
         {
             for(int i=0; i < 3; i++)
             {
-                if(ap_memory.pc.worlds[AP_ATLANTIS_L2].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_ATLANTIS_L2].switch_checks[i].ptr == on_switch 
+                if(ap_memory.pc.worlds[AP_ATLANTIS_L2].switch_checks[i].ptr != 0 && ap_memory.pc.worlds[AP_ATLANTIS_L2].switch_checks[i].ptr == ptr 
                     && ap_memory.pc.worlds[AP_ATLANTIS_L2].switch_checks[i].object_type == 0x180)
                 {
                     if(ap_memory.pc.settings.randomize_switches) //Gate Control

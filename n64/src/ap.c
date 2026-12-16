@@ -1797,7 +1797,7 @@ void CheckReceivedAPItems()
                 ap_memory.pc.items[AP_SPACE_L3_CHECKPOINT3] = 1;
                 ap_memory.pc.items[AP_SPACE_L3_CHECKPOINT4] = 1;
                 ap_memory.pc.items[AP_OPEN_HUBS] = 1;
-                //ap_memory.pc.items[AP_OPEN_WORLDS] = 1;
+                ap_memory.pc.items[AP_OPEN_WORLDS] = 1;
             }
             break;
         default:
@@ -3230,6 +3230,7 @@ void DialogTimer()
     {
         if(gvr_fade_var == 0 && gvr_fade_var_transition == 0)
         {
+            dialog_timer = 65;
             ap_memory.pc.text_ready = 1;
         }
         return;

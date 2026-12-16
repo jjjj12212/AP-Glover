@@ -13,7 +13,7 @@
     // 0x0F = MENU
     // 0x0E = HUB1
     // 0x0D = HUB2
-    #define gvr_wayroom_type (*(u8*)0x801E7541)
+    #define gvr_wayroom_type (*(u8*)0x801E7F01) //FIXED
 
     typedef enum {
         MAP_HUB1 = 0x00,
@@ -63,8 +63,8 @@
     } MAPS;
 
 
-    #define gvr_current_map (*(u8*)0x801E7531)
-    #define gvr_prev_map (*(u8*)0x801E7532)
-    #define gvr_map_transistion (*(u8*)0x801E75C4)
-    #define gvr_atlantis_bonus_completed (*(u8*)0x801E7584)
+    #define gvr_current_map (*(u8*)0x801E7EF1) //FIXED
+    #define gvr_prev_map (*(u8*)0x801E7EF2) // FIXED
+    #define gvr_map_transistion (*(u8*)0x801E7F84) //FIXED
+    #define gvr_atlantis_bonus_completed (*(u8*)0x801E7F44) //FIXED
 #endif
