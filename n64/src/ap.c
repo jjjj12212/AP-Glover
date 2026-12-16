@@ -2642,7 +2642,7 @@ void CheckSensitiveReceivedAPItems()
                     {
                         ap_memory.pc.n64_items[item] = ap_memory.pc.items[item];
                         gvr_save.savefile[GetCurrentSave()].star_worlds.pir_1 = 1;
-                        char *text = "YOU RECEIVED PIRATES-1 HUB STAR";
+                        char *text = "YOU GOT PIRATES-1 HUB STAR";
                         DialogQueue(text);
                         ap_memory.pc.send_text++;  
                     }
@@ -2652,7 +2652,7 @@ void CheckSensitiveReceivedAPItems()
                     {
                         ap_memory.pc.n64_items[item] = ap_memory.pc.items[item];
                         gvr_save.savefile[GetCurrentSave()].star_worlds.pir_2 = 1;
-                        char *text = "YOU RECEIVED PIRATES-2 HUB STAR";
+                        char *text = "YOU GOT PIRATES-2 HUB STAR";
                         DialogQueue(text);
                         ap_memory.pc.send_text++; 
                     }
@@ -2662,7 +2662,7 @@ void CheckSensitiveReceivedAPItems()
                     {
                         ap_memory.pc.n64_items[item] = ap_memory.pc.items[item];
                         gvr_save.savefile[GetCurrentSave()].star_worlds.pir_3 = 1;
-                        char *text = "YOU RECEIVED PIRATES-3 HUB STAR";
+                        char *text = "YOU GOT PIRATES-3 HUB STAR";
                         DialogQueue(text);
                         ap_memory.pc.send_text++; 
                     }
@@ -2692,7 +2692,7 @@ void CheckSensitiveReceivedAPItems()
                     {
                         ap_memory.pc.n64_items[item] = ap_memory.pc.items[item];
                         gvr_save.savefile[GetCurrentSave()].star_worlds.pre_1 = 1;
-                        char *text = "YOU RECEIVED PREHIST-1 HUB STAR";
+                        char *text = "YOU GOT PREHIST-1 HUB STAR";
                         DialogQueue(text);
                         ap_memory.pc.send_text++;  
                     }
@@ -2702,7 +2702,7 @@ void CheckSensitiveReceivedAPItems()
                     {
                         ap_memory.pc.n64_items[item] = ap_memory.pc.items[item];
                         gvr_save.savefile[GetCurrentSave()].star_worlds.pre_2 = 1;
-                        char *text = "YOU RECEIVED PREHIST-2 HUB STAR";
+                        char *text = "YOU GOT PREHIST-2 HUB STAR";
                         DialogQueue(text);
                         ap_memory.pc.send_text++; 
                     }
@@ -2712,7 +2712,7 @@ void CheckSensitiveReceivedAPItems()
                     {
                         ap_memory.pc.n64_items[item] = ap_memory.pc.items[item];
                         gvr_save.savefile[GetCurrentSave()].star_worlds.pre_3 = 1;
-                        char *text = "YOU RECEIVED PREHIST-3 HUB STAR";
+                        char *text = "YOU GOT PREHIST-3 HUB STAR";
                         DialogQueue(text);
                         ap_memory.pc.send_text++; 
                     }
@@ -2862,7 +2862,7 @@ void CheckSensitiveReceivedAPItems()
                     {
                         ap_memory.pc.n64_items[item] = ap_memory.pc.items[item];
                         gvr_save.savefile[GetCurrentSave()].gates.atl_door_boss = 1;
-                        char *text = "ATLS-BOSS HUB GATE IS NOW OPEN";
+                        char *text = "ATLS-BOSS HUB GATE IS OPEN";
                         DialogQueue(text);
                         ap_memory.pc.send_text++; 
                     }
@@ -2902,7 +2902,7 @@ void CheckSensitiveReceivedAPItems()
                     {
                         ap_memory.pc.n64_items[item] = ap_memory.pc.items[item];
                         gvr_save.savefile[GetCurrentSave()].gates.carn_door_boss = 1;
-                        char *text = "CARN-BOSS HUB GATE IS NOW OPEN";
+                        char *text = "CARN-BOSS HUB GATE IS OPEN";
                         DialogQueue(text);
                         ap_memory.pc.send_text++; 
                     }
@@ -2922,7 +2922,7 @@ void CheckSensitiveReceivedAPItems()
                     {
                         ap_memory.pc.n64_items[item] = ap_memory.pc.items[item];
                         gvr_save.savefile[GetCurrentSave()].gates.pir_door_2 = 1;
-                        char *text = "PIRATES-2 HUB GATE IS NOW OPEN";
+                        char *text = "PIRATES-2 HUB GATE IS OPEN";
                         DialogQueue(text);
                         ap_memory.pc.send_text++; 
                     }
@@ -2932,7 +2932,7 @@ void CheckSensitiveReceivedAPItems()
                     {
                         ap_memory.pc.n64_items[item] = ap_memory.pc.items[item];
                         gvr_save.savefile[GetCurrentSave()].gates.pir_door_3 = 1;
-                        char *text = "PIRATES-3 HUB GATE IS NOW OPEN";
+                        char *text = "PIRATES-3 HUB GATE IS OPEN";
                         DialogQueue(text);
                         ap_memory.pc.send_text++; 
                     }
@@ -2952,7 +2952,7 @@ void CheckSensitiveReceivedAPItems()
                     {
                         ap_memory.pc.n64_items[item] = ap_memory.pc.items[item];
                         gvr_save.savefile[GetCurrentSave()].gates.pir_door_bonus = 1;
-                        char *text = "PIRATES-BONUS HUB GATE IS OPEN";
+                        char *text = "PIRATES-BONUS HUB GATE OPEN";
                         DialogQueue(text);
                         ap_memory.pc.send_text++; 
                     }
@@ -2962,7 +2962,7 @@ void CheckSensitiveReceivedAPItems()
                     {
                         ap_memory.pc.n64_items[item] = ap_memory.pc.items[item];
                         gvr_save.savefile[GetCurrentSave()].gates.pre_door_2 = 1;
-                        char *text = "PREHIST-2 HUB GATE IS NOW OPEN";
+                        char *text = "PREHIST-2 HUB GATE IS OPEN";
                         DialogQueue(text);
                         ap_memory.pc.send_text++; 
                     }
@@ -2972,7 +2972,7 @@ void CheckSensitiveReceivedAPItems()
                     {
                         ap_memory.pc.n64_items[item] = ap_memory.pc.items[item];
                         gvr_save.savefile[GetCurrentSave()].gates.pre_door_3 = 1;
-                        char *text = "PREHIST-3 HUB GATE IS NOW OPEN";
+                        char *text = "PREHIST-3 HUB GATE IS OPEN";
                         DialogQueue(text);
                         ap_memory.pc.send_text++; 
                     }
@@ -2992,7 +2992,7 @@ void CheckSensitiveReceivedAPItems()
                     {
                         ap_memory.pc.n64_items[item] = ap_memory.pc.items[item];
                         gvr_save.savefile[GetCurrentSave()].gates.pre_door_bonus = 1;
-                        char *text = "PREHIST-BONUS HUB GATE IS OPEN";
+                        char *text = "PREHIST-BONUS HUB GATE OPEN";
                         DialogQueue(text);
                         ap_memory.pc.send_text++; 
                     }
@@ -3022,7 +3022,7 @@ void CheckSensitiveReceivedAPItems()
                     {
                         ap_memory.pc.n64_items[item] = ap_memory.pc.items[item];
                         gvr_save.savefile[GetCurrentSave()].gates.fort_door_boss = 1;
-                        char *text = "FEAR-BOSS HUB GATE IS NOW OPEN";
+                        char *text = "FEAR-BOSS HUB GATE IS OPEN";
                         DialogQueue(text);
                         ap_memory.pc.send_text++; 
                     }

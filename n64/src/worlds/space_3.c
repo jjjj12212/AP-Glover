@@ -743,11 +743,11 @@ void MonitorEventsSpace3()
                 if(gate_ptr > 0x80000000)
                 {
                     u32 door_open_offset = gate_ptr + 0x0050;
-                    if(!space3_sign && ap_memory.pc.items[AP_SPACE_L3_FAN])
+                    if(!space3_fan && ap_memory.pc.items[AP_SPACE_L3_FAN])
                     {
                         (*(u16*)door_open_offset) = 0x0001;
                         (*(u32*)position_addr) = 0x439CEB64;
-                        space3_sign = true;
+                        space3_fan = true;
                     }
                     if(!ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[0].collected 
                         && (*(u16*)door_open_offset) == 0xFFFF) // Switch not yet collected
@@ -785,12 +785,6 @@ void MonitorEventsSpace3()
                 if(gate_ptr > 0x80000000)
                 {
                     u32 door_open_offset = gate_ptr + 0x0050;
-                    if(!space3_sign && ap_memory.pc.items[AP_SPACE_L3_SIGN])
-                    {
-                        (*(u16*)door_open_offset) = 0x0001;
-                        (*(u32*)position_addr) = 0x42E4C45E;
-                        space3_sign = true;
-                    }
                     if(!ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[2].collected 
                         && (*(u16*)door_open_offset) == 0xFF9B) // Switch not yet collected
                     {
@@ -833,6 +827,28 @@ void MonitorEventsSpace3()
             ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[i].ptr = 0;
         }
     }
+}
+
+bool PuzzleConditionsSpace3(u32 ptr)
+{
+    if(!space3_sign && ap_memory.pc.items[AP_SPACE_L3_SIGN] && ptr == 0x8030E2B8)
+    {
+        space3_sign = true;
+        if(ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[2].ptr != 0) // sign
+        {
+            u32 position_addr = ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[2].ptr + 0x00B8;
+            u32 gate_ptr_offset = ap_memory.pc.worlds[AP_SPACE_L3].switch_checks[2].ptr + 0x038;
+            u32 gate_ptr = (*(u32*)gate_ptr_offset);
+            if(gate_ptr > 0x80000000)
+            {
+                u32 door_open_offset = gate_ptr + 0x0050;
+                (*(u16*)door_open_offset) = 0x0001;
+                (*(u32*)position_addr) = 0x42E4C45E;
+            }
+        }
+        return true;
+    }
+    return false;
 }
 
 void PuzzleEventsSpace3(u32 ptr)

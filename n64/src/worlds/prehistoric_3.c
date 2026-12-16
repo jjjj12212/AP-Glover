@@ -901,6 +901,16 @@ void MonitorEventsPrehistoric3()
     }
 }
 
+bool PuzzleConditionsPrehistoric3(u32 ptr)
+{
+    if(!pre3_spin_platforms && ap_memory.pc.items[AP_PREHISTORIC_L3_LAVA_SPINNING] && ptr == 0x8031E5E8)
+    {
+        pre3_spin_platforms = true;
+        return true;
+    }
+    return false;
+}
+
 void PuzzleEventsPrehistoric3(u32 ptr)
 {
     if(!pre3_float_platforms && ap_memory.pc.items[AP_PREHISTORIC_L3_FLOATING_PLATFORMS])
@@ -908,11 +918,6 @@ void PuzzleEventsPrehistoric3(u32 ptr)
         pre3_float_platforms = true;
         pre3_event_timer = 0xC1;
         return gvr_fn_activate_puzzle(0x8031E430);
-    }
-    if(!pre3_spin_platforms && ap_memory.pc.items[AP_PREHISTORIC_L3_LAVA_SPINNING] && pre3_event_timer == 0)
-    {
-        pre3_spin_platforms = true;
-        return gvr_fn_activate_puzzle(0x8031E600);
     }
     return gvr_fn_activate_puzzle(ptr);
 }

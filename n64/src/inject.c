@@ -19,12 +19,9 @@ bool inversed = false;
 void watch_controls()
 {
   if(gvr_controls.DPAD_L && !dpad_pressed) {
-    //ap_memory.pc.items[AP_OPEN_WORLDS_X_BOSSES] = 1;
     dpad_pressed = true;
   }
   else if(gvr_controls.DPAD_R && !dpad_pressed) {
-    //ap_memory.pc.items[AP_CARNIVAL_L3_CHECKPOINT2] = 1;
-    //ap_memory.pc.items[AP_HELICOPTER_TRANSFORM]++;
     if(ap_memory.pc.items[AP_DEBUG])
     {
       ap_memory.pc.items[AP_HELICOPTER_TRANSFORM]++;
@@ -32,7 +29,6 @@ void watch_controls()
     dpad_pressed = true;
   }
   else if(gvr_controls.DPAD_U && !dpad_pressed) {
-    //ap_memory.pc.items[AP_CARNIVAL_L3_CHECKPOINT1] = 1;
     dpad_pressed = true;
   }
   else if(gvr_controls.DPAD_D && !dpad_pressed) {
@@ -72,6 +68,7 @@ void pre_loop()
     ap_memory.pc.version_major = 1;
     ap_memory.pc.version_minor = 1;
     ap_memory.pc.version_patch = 1;
+    ap_memory.pc.steam_version = 0;
     InitAPWorlds();
     ap_memory.pc.id_gen = 1;
     gvr_double_jump_clear1 = 0;
@@ -113,14 +110,18 @@ void pre_loop()
     gvr_double_jump_clear2 = 0xAC20FC04;
   }
   DialogTimer();
-  if(gvr_current_map != 0xFF && gvr_current_map != 0x2B)
+  if(gvr_current_map != 0xFF && gvr_current_map != 0x2B && gvr_current_map != 0x2C)
   {
     DialogCheck();
+    GetCurrentHandins();
   }
   else if(!credits)
   {
     display_dialog(0x0A0, 0xC0, 0xFF, 0xFF, 0xFF, 0xFF, 0.75, 0.75, 0, "AP-ROM BY JJJJ12212, SMG065", 1);
     credits = true;
+  }
+  else {
+    ap_memory.pc.current_crystal_handins = 0;
   }
   if(gvr_current_map == 0x2B)
   {
@@ -154,177 +155,180 @@ void pre_loop()
 
   VisitedTiphatsWayroom();
 
-  GaribAtlantis1Shiny();
-  AllCollectedAtlantis1();
-  VisitedTiphatsAtlantis1();
-  MonitorCheckpointAtlantis1();
-  MonitorEventsAtlantis1();
-  MonitorFallenEnemiesAtlantis1();
-  
-  GaribAtlantis2Shiny();
-  AllCollectedAtlantis2();
-  VisitedTiphatsAtlantis2();
-  MonitorCheckpointAtlantis2();
-  MonitorEventsAtlantis2();
-  MonitorPotionAtlantis2();
-
-  GaribAtlantis3Shiny();
-  AllCollectedAtlantis3();
-  MonitorCheckpointAtlantis3();
-  MonitorEventsAtlantis3();
-  MonitorPotionAtlantis3();
-  MonitorFallenEnemiesAtlantis3();
-
-  GaribAtlantisBONUSShiny();
-  AllCollectedAtlantisBONUS();
-
-  GaribCarnival1Shiny();
-  AllCollectedCarnival1();
-  VisitedTiphatsCarnival1();
-  MonitorCheckpointCarnival1();
-  MonitorEventsCarnival1();
-  MonitorPotionCarnival1();
-  MonitorFallenEnemiesCarnival1();
-
-  GaribCarnival2Shiny();
-  AllCollectedCarnival2();
-  VisitedTiphatsCarnival2();
-  MonitorCheckpointCarnival2();
-  MonitorEventsCarnival2();
-  MonitorPotionCarnival2();
-  MonitorFallenEnemiesCarnival2();
-
-  GaribCarnival3Shiny();
-  AllCollectedCarnival3();
-  MonitorCheckpointCarnival3();
-  MonitorEventsCarnival3();
-  MonitorPotionCarnival3();
-  MonitorFallenEnemiesCarnival3();
-
-  GaribCarnivalBONUSShiny();
-  AllCollectedCarnivalBONUS();
-
-  GaribPirates1Shiny();
-  AllCollectedPirates1();
-  VisitedTiphatsPirates1();
-  MonitorCheckpointPirates1();
-  MonitorEventsPirates1();
-  MonitorFallenEnemiesPirates1();
-
-  GaribPirates2Shiny();
-  AllCollectedPirates2();
-  MonitorCheckpointPirates2();
-  MonitorEventsPirates2();
-  MonitorFallenEnemiesPirates2();
-
-  GaribPirates3Shiny();
-  AllCollectedPirates3();
-  VisitedTiphatsPirates3();
-  MonitorCheckpointPirates3();
-  MonitorEventsPirates3();
-  MonitorPotionPirates3();
-  MonitorFallenEnemiesPirates3();
-
-  GaribPiratesBONUSShiny();
-  AllCollectedPiratesBONUS();
-
-  GaribPrehistoric1Shiny();
-  AllCollectedPrehistoric1();
-  MonitorCheckpointPrehistoric1();
-  MonitorFallenEnemiesPrehistoric1();
-  MonitorEventsPrehistoric1();
-
-  GaribPrehistoric2Shiny();
-  AllCollectedPrehistoric2();
-  MonitorCheckpointPrehistoric2();
-  MonitorEventsPrehistoric2();
-
-  GaribPrehistoric3Shiny();
-  AllCollectedPrehistoric3();
-  MonitorCheckpointPrehistoric3();
-  MonitorEventsPrehistoric3();
-  MonitorPotionPrehistoric3();
-  ResetMonolithsPrehistoric3();
-
-  GaribPrehistoricBONUSShiny();
-  AllCollectedPrehistoricBONUS();
-
-  GaribFear1Shiny();
-  AllCollectedFear1();
-  MonitorCheckpointFear1();
-  MonitorFallenEnemiesFear1();
-  MonitorEventsFear1();
-  MonitorPotionFear1();
-
-  GaribFear2Shiny();
-  AllCollectedFear2();
-  MonitorCheckpointFear2();
-  MonitorFallenEnemiesFear2();
-  MonitorEventsFear2();
-  VisitedTiphatsFear2();
-
-  GaribFear3Shiny();
-  AllCollectedFear3();
-  MonitorCheckpointFear3();
-  MonitorFallenEnemiesFear3();
-  MonitorEventsFear3();
-  MonitorPotionFear3();
-
-  GaribFearBONUSShiny();
-  AllCollectedFearBONUS();
-
-  GaribSpace1Shiny();
-  AllCollectedSpace1();
-  MonitorCheckpointSpace1();
-  MonitorEventsSpace1();
-
-  GaribSpace2Shiny();
-  AllCollectedSpace2();
-  MonitorCheckpointSpace2();
-  MonitorFallenEnemiesSpace2();
-  MonitorEventsSpace2();
-  MonitorPotionSpace2();
-
-  GaribSpace3Shiny();
-  AllCollectedSpace3();
-  MonitorCheckpointSpace3();
-  MonitorFallenEnemiesSpace3();
-  MonitorEventsSpace3();
-  MonitorPotionSpace3();
-
-  GaribSpaceBONUSShiny();
-  AllCollectedSpaceBONUS();
-  MonitorPotionSpaceBONUS();
-
-  MonitorEventsTraining();
-  VisitedTiphatsTraining();
-
-  if(ap_memory.pc.settings.randomize_checkpoints)
+  if(gvr_current_lives != 0xFFFFFFFF) //game over, pointers slowly becoming 0s.
   {
-    RandomizeCheckpointAtlantis1();
-    RandomizeCheckpointAtlantis2();
-    RandomizeCheckpointAtlantis3();
+    GaribAtlantis1Shiny();
+    AllCollectedAtlantis1();
+    VisitedTiphatsAtlantis1();
+    MonitorCheckpointAtlantis1();
+    MonitorEventsAtlantis1();
+    MonitorFallenEnemiesAtlantis1();
+    
+    GaribAtlantis2Shiny();
+    AllCollectedAtlantis2();
+    VisitedTiphatsAtlantis2();
+    MonitorCheckpointAtlantis2();
+    MonitorEventsAtlantis2();
+    MonitorPotionAtlantis2();
 
-    RandomizeCheckpointCarnival1();
-    RandomizeCheckpointCarnival2();
-    RandomizeCheckpointCarnival3();
+    GaribAtlantis3Shiny();
+    AllCollectedAtlantis3();
+    MonitorCheckpointAtlantis3();
+    MonitorEventsAtlantis3();
+    MonitorPotionAtlantis3();
+    MonitorFallenEnemiesAtlantis3();
 
-    RandomizeCheckpointPirates1();
-    RandomizeCheckpointPirates2();
-    RandomizeCheckpointPirates3();
+    GaribAtlantisBONUSShiny();
+    AllCollectedAtlantisBONUS();
 
-    RandomizeCheckpointPrehistoric1();
-    RandomizeCheckpointPrehistoric2();
-    RandomizeCheckpointPrehistoric3();
+    GaribCarnival1Shiny();
+    AllCollectedCarnival1();
+    VisitedTiphatsCarnival1();
+    MonitorCheckpointCarnival1();
+    MonitorEventsCarnival1();
+    MonitorPotionCarnival1();
+    MonitorFallenEnemiesCarnival1();
 
-    RandomizeCheckpointFear1();
-    RandomizeCheckpointFear2();
-    RandomizeCheckpointFear3();
+    GaribCarnival2Shiny();
+    AllCollectedCarnival2();
+    VisitedTiphatsCarnival2();
+    MonitorCheckpointCarnival2();
+    MonitorEventsCarnival2();
+    MonitorPotionCarnival2();
+    MonitorFallenEnemiesCarnival2();
 
-    RandomizeCheckpointSpace1();
-    RandomizeCheckpointSpace3();
+    GaribCarnival3Shiny();
+    AllCollectedCarnival3();
+    MonitorCheckpointCarnival3();
+    MonitorEventsCarnival3();
+    MonitorPotionCarnival3();
+    MonitorFallenEnemiesCarnival3();
+
+    GaribCarnivalBONUSShiny();
+    AllCollectedCarnivalBONUS();
+
+    GaribPirates1Shiny();
+    AllCollectedPirates1();
+    VisitedTiphatsPirates1();
+    MonitorCheckpointPirates1();
+    MonitorEventsPirates1();
+    MonitorFallenEnemiesPirates1();
+
+    GaribPirates2Shiny();
+    AllCollectedPirates2();
+    MonitorCheckpointPirates2();
+    MonitorEventsPirates2();
+    MonitorFallenEnemiesPirates2();
+
+    GaribPirates3Shiny();
+    AllCollectedPirates3();
+    VisitedTiphatsPirates3();
+    MonitorCheckpointPirates3();
+    MonitorEventsPirates3();
+    MonitorPotionPirates3();
+    MonitorFallenEnemiesPirates3();
+
+    GaribPiratesBONUSShiny();
+    AllCollectedPiratesBONUS();
+
+    GaribPrehistoric1Shiny();
+    AllCollectedPrehistoric1();
+    MonitorCheckpointPrehistoric1();
+    MonitorFallenEnemiesPrehistoric1();
+    MonitorEventsPrehistoric1();
+
+    GaribPrehistoric2Shiny();
+    AllCollectedPrehistoric2();
+    MonitorCheckpointPrehistoric2();
+    MonitorEventsPrehistoric2();
+
+    GaribPrehistoric3Shiny();
+    AllCollectedPrehistoric3();
+    MonitorCheckpointPrehistoric3();
+    MonitorEventsPrehistoric3();
+    MonitorPotionPrehistoric3();
+    ResetMonolithsPrehistoric3();
+
+    GaribPrehistoricBONUSShiny();
+    AllCollectedPrehistoricBONUS();
+
+    GaribFear1Shiny();
+    AllCollectedFear1();
+    MonitorCheckpointFear1();
+    MonitorFallenEnemiesFear1();
+    MonitorEventsFear1();
+    MonitorPotionFear1();
+
+    GaribFear2Shiny();
+    AllCollectedFear2();
+    MonitorCheckpointFear2();
+    MonitorFallenEnemiesFear2();
+    MonitorEventsFear2();
+    VisitedTiphatsFear2();
+
+    GaribFear3Shiny();
+    AllCollectedFear3();
+    MonitorCheckpointFear3();
+    MonitorFallenEnemiesFear3();
+    MonitorEventsFear3();
+    MonitorPotionFear3();
+
+    GaribFearBONUSShiny();
+    AllCollectedFearBONUS();
+
+    GaribSpace1Shiny();
+    AllCollectedSpace1();
+    MonitorCheckpointSpace1();
+    MonitorEventsSpace1();
+
+    GaribSpace2Shiny();
+    AllCollectedSpace2();
+    MonitorCheckpointSpace2();
+    MonitorFallenEnemiesSpace2();
+    MonitorEventsSpace2();
+    MonitorPotionSpace2();
+
+    GaribSpace3Shiny();
+    AllCollectedSpace3();
+    MonitorCheckpointSpace3();
+    MonitorFallenEnemiesSpace3();
+    MonitorEventsSpace3();
+    MonitorPotionSpace3();
+
+    GaribSpaceBONUSShiny();
+    AllCollectedSpaceBONUS();
+    MonitorPotionSpaceBONUS();
+
+    MonitorEventsTraining();
+    VisitedTiphatsTraining();
+
+    if(ap_memory.pc.settings.randomize_checkpoints)
+    {
+      RandomizeCheckpointAtlantis1();
+      RandomizeCheckpointAtlantis2();
+      RandomizeCheckpointAtlantis3();
+
+      RandomizeCheckpointCarnival1();
+      RandomizeCheckpointCarnival2();
+      RandomizeCheckpointCarnival3();
+
+      RandomizeCheckpointPirates1();
+      RandomizeCheckpointPirates2();
+      RandomizeCheckpointPirates3();
+
+      RandomizeCheckpointPrehistoric1();
+      RandomizeCheckpointPrehistoric2();
+      RandomizeCheckpointPrehistoric3();
+
+      RandomizeCheckpointFear1();
+      RandomizeCheckpointFear2();
+      RandomizeCheckpointFear3();
+
+      RandomizeCheckpointSpace1();
+      RandomizeCheckpointSpace3();
+    }
+    monitorObjectIds();//TMP
   }
-  monitorObjectIds();//TMP
 
   if(ap_memory.pc.settings.portals == 0)
   {
@@ -1229,6 +1233,24 @@ bool puzzle_condition(u32 act_ptr)
       return true;
     }
   }
+  if(gvr_current_map == MAP_PREHISTORIC_3)
+  {
+    if(PuzzleConditionsPrehistoric3(act_ptr))
+    {
+      return true;
+    }
+    else if (act_ptr == 0x8031E5E8) //don't let the switch activate this
+    {
+      return false;
+    }
+  }
+  if(gvr_current_map == MAP_SPACE_3)
+  {
+    if(PuzzleConditionsSpace3(act_ptr))
+    {
+      return true;
+    }
+  }
   return gvr_fn_puzzle_condition(act_ptr);
 }
 
@@ -1564,6 +1586,7 @@ u32 inject_hooks() {
   //File Select Hooks
   util_inject(UTIL_INJECT_RAW, 0x80110E64, (u32)0x2A020002, 0); //Remove text from file 3, 4, 5 and 6
   util_inject(UTIL_INJECT_RAW, 0x80110C50, (u32)0x28420001, 0); //Remove text from file 3, 4, 5 and 6
+  util_inject(UTIL_INJECT_RAW, 0x80112238, (u32)0, 0); // FIXED don't go to file 3 if both files exists
   util_inject(UTIL_INJECT_FUNCTION, 0x80119830, (u32)NewGame, 0); //New game on Normal
   util_inject(UTIL_INJECT_FUNCTION, 0x801197D4, (u32)NewGame, 0); //New game on Easy
 

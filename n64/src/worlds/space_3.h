@@ -23,6 +23,7 @@
     void SwitchSpace3(u32 ptr, u16 obj_type, u16 item_id);
     void MonitorEventsSpace3();
     void PuzzleEventsSpace3(u32 ptr);
+    bool PuzzleConditionsSpace3(u32 ptr);
     void HitSwitchSpace3();
     void HitBallSwitchSpace3(u32 ptr);
     // //Enemies

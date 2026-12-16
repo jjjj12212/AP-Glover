@@ -90,6 +90,7 @@ int main() {
   printf("    wayroom_size = 0x%X,\n",                        calc(mem.pc.wayroom_tip_checks[0], mem.pc.wayroom_tip_checks[1]));
   
   printf("    chicken_collected = 0x%X,\n",                   calc(mem.pc, mem.pc.chicken));
+  printf("    crystal_handins = 0x%X,\n",                     calc(mem.pc, mem.pc.current_crystal_handins));
   printf("    wayroom_completed_stars = 0x%X,\n",             calc(mem.pc, mem.pc.secret_unlock));
   printf("    wayroom_completed_size = 0x%X,\n",             calc(mem.pc.secret_unlock[0], mem.pc.secret_unlock[1]));
   printf("    settings = 0x%X,\n",                            calc(mem, mem.pc.settings));
@@ -113,7 +114,8 @@ int main() {
   printf("    n64_taglink = 0x%X,\n",                         calc(mem, mem.pc.n64_taglink));
   printf("    ROM_MAJOR_VERSION = 0x%X,\n",                   calc(mem, mem.pc.version_major));
   printf("    ROM_MINOR_VERSION = 0x%X,\n",                   calc(mem, mem.pc.version_minor));
-  printf("    ROM_PATCH_VERSION = 0x%X,\n",                   calc(mem, mem.pc.version_patch));    
+  printf("    ROM_PATCH_VERSION = 0x%X,\n",                   calc(mem, mem.pc.version_patch));
+  printf("    ROM_STEAM_VERSION = 0x%X,\n",                   calc(mem, mem.pc.steam_version));    
 
   return 0;
 }

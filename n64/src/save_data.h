@@ -8,4 +8,5 @@
     u16 GetCurrentSave();
     u8 GetDifficulty();
     void SetDifficulty(u8 value);
+    void GetCurrentHandins();
 #endif

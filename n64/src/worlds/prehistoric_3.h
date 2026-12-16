@@ -23,6 +23,7 @@
     void SwitchPrehistoric3(u32 ptr, u16 obj_type, u16 item_id);
     void MonitorEventsPrehistoric3();
     void SwitchTreePrehistoric3();
+    bool PuzzleConditionsPrehistoric3(u32 ptr);
     void PuzzleEventsPrehistoric3(u32 ptr);
     u32 MonolithsPrehistoric3(u32 ptr);
     void ResetMonolithsPrehistoric3();

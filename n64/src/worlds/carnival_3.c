@@ -559,7 +559,7 @@ void MonitorFallenEnemiesCarnival3()
             {
                 u32 ypos = ap_memory.pc.worlds[AP_CARNIVAL_L3].enemy_checks[1].ptr + 0x38;
                 u32 yvalue = (*(u32*)ypos);
-                if(yvalue >= 0xC4480000) //(-800 in float)
+                if(yvalue >= 0xC3000000) //(-800 in float)
                 {
                     ap_memory.pc.worlds[AP_CARNIVAL_L3].enemy_checks[1].collected = 1;
                     ap_memory.pc.worlds[AP_CARNIVAL_L3].enemy_checks[1].ptr = 0;

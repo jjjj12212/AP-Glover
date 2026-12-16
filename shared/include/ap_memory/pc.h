@@ -98,6 +98,7 @@
         u8 version_major;
         u8 version_minor;
         u8 version_patch;
+        u8 steam_version;
         worlds_t worlds[AP_MAX_WORLDS];
         struct {
             u32 ptr;
@@ -112,6 +113,7 @@
             } tip_text;
         } wayroom_tip_checks[6];
         u8 chicken;
+        u8 current_crystal_handins;
         u32 last_tip_ptr;
         bool forcechange;
     } ap_memory_pc_t;

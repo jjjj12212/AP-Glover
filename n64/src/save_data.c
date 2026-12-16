@@ -239,3 +239,8 @@ void SetDifficulty(u8 value) {
     gvr_save.savefile[GetCurrentSave()].difficulty = value;
     return;
 }
+
+void GetCurrentHandins()
+{
+   ap_memory.pc.current_crystal_handins = gvr_save.savefile[GetCurrentSave()].ball_at_fountain;
+}
